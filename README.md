@@ -5,7 +5,7 @@
 <p align="center">🟢 <strong>Available for new projects</strong> — fixed price, small paid test welcome, working worldwide.</p>
 
 <p align="center"><strong>⚙️ Automation</strong>&nbsp;&nbsp;<img src="./assets/badges/n8n.svg" alt="n8n"/> <img src="./assets/badges/make.svg" alt="Make"/></p>
-<p align="center"><strong>🤖 AI</strong>&nbsp;&nbsp;<img src="./assets/badges/gemini.svg" alt="Google Gemini"/> <img src="./assets/badges/openai.svg" alt="OpenAI"/> <img src="./assets/badges/claude.svg" alt="Claude"/> <img src="./assets/badges/langchain.svg" alt="LangChain"/></p>
+<p align="center"><strong>🤖 AI</strong>&nbsp;&nbsp;<img src="./assets/badges/gemini.svg" alt="Google Gemini"/> </p>
 <p align="center"><strong>🐍 Code &amp; data</strong>&nbsp;&nbsp;<img src="./assets/badges/python.svg" alt="Python"/> <img src="./assets/badges/google-sheets.svg" alt="Google Sheets"/></p>
 
 <p align="center"><a href="#what-i-build">What I build</a> · <a href="#working-demos">Working demos</a> · <a href="#how-i-work">How I work</a> · <a href="#contact">Contact</a></p>
@@ -36,7 +36,7 @@ Don't take the table above on faith — run the code. Four published demos, all 
 
 | Demo | What it proves | Status |
 |---|---|---|
-| **[Inbound Lead Triage](https://github.com/ForeThinq/lead-triage-n8n)** | Form → dedupe → AI score (HOT / WARM / COLD) → Google Sheets → instant Gmail alert, with an error workflow behind it | Live and tested — real submissions scored 95, 95 and 62, duplicate correctly skipped |
+| **[Inbound Lead Triage](https://github.com/ForeThinq/demo-lead-triage-n8n)** | Form → dedupe → AI score (HOT / WARM / COLD) → Google Sheets → instant Gmail alert, with an error workflow behind it | Tested — hardened version retested 9 Nov 2026 in local n8n: all sample cases correct, live Gemini scoring (3.1 Flash-Lite), Sheets/Gmail stubbed; the shipped Gemini 3.8 Flash still needs its own live run — see the repo's Tested on |
 | **[AI Email Triage + Draft Replies](https://github.com/ForeThinq/demo-email-triage-n8n)** | Gmail → classify (URGENT / NEEDS_REPLY / FYI / PROMO) → label → Sheets log → reply drafted, never sent | Tested — 20/20 unit tests, live classification 7 of 8 correct, ran in n8n with stubbed nodes; a live run on a real inbox is still pending |
 | **[AI Data Extraction](https://github.com/ForeThinq/demo-ai-data-extraction)** | Messy invoice files → one clean, deduped CSV, with a needs-review file for anything doubtful | Live-tested — 10/10 unit tests, and a live run matched the expected output exactly |
 | **[WhatsApp AI Assistant](https://github.com/ForeThinq/demo-whatsapp-assistant-n8n)** | Salon questions answered only from the salon's own price list — a validator blocks invented prices and services, and hands off to the owner instead of guessing | Tested — 23/23 unit tests, 6 of 6 live model runs, ran in n8n with stubbed nodes; a live run on a real WhatsApp number is still pending |
@@ -50,7 +50,7 @@ Don't take the table above on faith — run the code. Four published demos, all 
 
 - ✅ Fixed price agreed before work starts — a small paid test is welcome
 - ✅ Built inside **your** accounts (your n8n/Make, your Sheets/CRM, your WhatsApp number)
-- ✅ Every workflow ships with error alerts, a README, and a walkthrough video
+- ✅ Every client workflow ships with error alerts, a README, and a walkthrough video
 - ✅ Payments via Wise / UPI
 
 ## Contact
