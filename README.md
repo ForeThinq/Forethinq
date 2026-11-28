@@ -32,7 +32,7 @@ Not sold: outbound calling agents, voice for healthcare, production-scale RAG, a
 
 ## Working demos
 
-Don't take the table above on faith — run the code. Four published demos, all running on Google Gemini, each with its test results in the repo.
+Don't take the table above on faith — run the code. Ten published demos, each with its test results in the repo.
 
 | Demo | What it proves | Status |
 |---|---|---|
@@ -40,6 +40,12 @@ Don't take the table above on faith — run the code. Four published demos, all 
 | **[AI Email Triage + Draft Replies](https://github.com/ForeThinq/demo-email-triage-n8n)** | Gmail → classify (URGENT / NEEDS_REPLY / FYI / PROMO) → label → Sheets log → reply drafted, never sent | Tested — 20/20 unit tests, live classification 7 of 8 correct, ran in n8n with stubbed nodes; a live run on a real inbox is still pending |
 | **[AI Data Extraction](https://github.com/ForeThinq/demo-ai-data-extraction)** | Messy invoice files → one clean, deduped CSV, with a needs-review file for anything doubtful | Live-tested — 10/10 unit tests, and a live run matched the expected output exactly |
 | **[WhatsApp AI Assistant](https://github.com/ForeThinq/demo-whatsapp-assistant-n8n)** | Salon questions answered only from the salon's own price list — a validator blocks invented prices and services, and hands off to the owner instead of guessing | Tested — 23/23 unit tests, 6 of 6 live model runs, ran in n8n with stubbed nodes; a live run on a real WhatsApp number is still pending |
+| **[Marketing Attribution + Lead Engine](https://github.com/ForeThinq/demo-marketing-attribution-n8n)** | Stubbed ad metrics from 3 platforms → daily spend / clicks / CPL report (figures computed in code, AI writes the narrative only), plus lead intake with phone/email dedupe and weighted round-robin to sales reps | Tested — 32/32 unit tests, 12/12 in-n8n stub run; real ad-platform APIs and a real WhatsApp send are still pending |
+| **[Scraping + Data Cleanup](https://github.com/ForeThinq/demo-scraping-cleanup-n8n)** | Public listings feed → clean, validate, dedupe by URL, enrich, append to Sheets — no AI node, all cleaning in code | Tested — 27/27 unit tests, stub run clean including a live Hacker News Algolia fetch; a real Google Sheet write is still pending |
+| **[Booking + Reminders + Review Requests](https://github.com/ForeThinq/demo-booking-reminders-n8n)** | Booking events → confirm, remind, request the review, draft the review reply — slot conflicts and duplicates caught, every outcome logged | Tested — 46/46 unit tests, 14/14 in-n8n stub run; real Gmail sends and a real bookings feed are still pending |
+| **[FAQ Chatbot](https://github.com/ForeThinq/demo-faq-chatbot-n8n)** | Customer questions answered by AI from the business's own FAQ sheet only, source named on every answer, uncovered questions handed to a human | Tested — 64/64 unit tests, 15/15 in-n8n stub run; a real questions feed and real Gmail sends are still pending |
+| **[Voice Receptionist](https://github.com/ForeThinq/demo-voice-receptionist-n8n)** | Inbound AI receptionist backend (Vapi + n8n): books appointments against a one-crew calendar, takes messages, emails the owner a summary of every call | Tested — 82/82 unit tests in Asia/Kolkata and UTC, 20/20 in-n8n stub run; a real phone number and test call are still pending |
+| **[Auto Reports](https://github.com/ForeThinq/demo-auto-reports-n8n)** | One Google Sheet → daily 07:00 email report: sales figures computed in code, AI writes the narrative only, every cited figure checked, low-stock and reorder list included | Tested — 89/89 unit tests in Asia/Kolkata and UTC, 13/13 in-n8n stub run; a real Google Sheet and real Gmail sends are still pending |
 
 ## How I work
 
