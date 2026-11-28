@@ -14,7 +14,7 @@
 
 ## What I build
 
-Not generic "AI services" — each build is a working system with validation, dedupe, alerts, logging and a handover your team can actually use.
+Not generic "AI services" — each build is a working system with validation, error handling and logging, and a handover your team can actually use.
 
 | Service | What it does |
 |---|---|
