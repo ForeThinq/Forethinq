@@ -1,0 +1,19 @@
+/* FORETHINQ Brand Design Tokens — Midnight Void, Brushed Titanium & Glacial Blue */
+:root {
+  --ft-void-950: #020408;
+  --ft-void-900: #04070D;
+  --ft-void-850: #070B14;
+  --ft-void-800: #0C121F;
+
+  --ft-glacial-50: #F2F7FF;
+  --ft-glacial-100: #DCEBFF;
+  --ft-glacial-200: #B8D4FA;
+  --ft-glacial-300: #8AB8F4;
+  --ft-glacial-400: #609AEF;
+  --ft-glacial-muted: #8E9FB8;
+
+  --ft-ember-flash: #EB525C; /* Used strictly in title ignition flare */
+
+  --ft-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --ft-font-serif: 'Instrument Serif', Georgia, serif;
+}

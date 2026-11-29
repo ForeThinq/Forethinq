@@ -1,0 +1,36 @@
+<svg viewBox="0 0 512 512" width="512" height="512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgAura" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0D1628"/>
+      <stop offset="65%" stop-color="#050810"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </radialGradient>
+    <linearGradient id="qAlloyGrad2" x1="90" y1="80" x2="430" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7EAEE8"/>
+      <stop offset="28%" stop-color="#F6FAFF"/>
+      <stop offset="56%" stop-color="#A8C4E4"/>
+      <stop offset="82%" stop-color="#EEF5FF"/>
+      <stop offset="100%" stop-color="#79ACE8"/>
+    </linearGradient>
+    <radialGradient id="qSparkHalo2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="38%" stop-color="#A8D1FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#609AEF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="qGlow2" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bgAura)"/>
+  <rect x="2" y="2" width="508" height="508" rx="94" stroke="#DCEBFF" stroke-opacity="0.14" stroke-width="2"/>
+  <g transform="translate(64,64) scale(3)" filter="url(#qGlow2)">
+    <path d="M 96.4 85.2 A 42 42 0 1 0 77.6 101.6" stroke="url(#qAlloyGrad2)" stroke-width="10.4" stroke-linecap="butt"/>
+    <path d="M 67 69 L 76.4 71.6 L 107 102.2 L 98.8 110.4 L 67 69 Z" fill="url(#qAlloyGrad2)"/>
+    <circle cx="104.4" cy="107.2" r="13" fill="url(#qSparkHalo2)"/>
+    <path d="M104.4 96.8L106.2 105.4L114.8 107.2L106.2 109L104.4 117.6L102.6 109L94 107.2L102.6 105.4L104.4 96.8Z" fill="#FFFFFF"/>
+  </g>
+</svg>
