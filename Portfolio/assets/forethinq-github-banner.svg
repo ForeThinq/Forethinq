@@ -1,0 +1,43 @@
+<svg viewBox="0 0 1280 360" width="1280" height="360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bannerAura" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#111E36"/>
+      <stop offset="55%" stop-color="#060A13"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </radialGradient>
+    <linearGradient id="bannerRim" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCEBFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#DCEBFF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#DCEBFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="bGlow" x="-15%" y="-35%" width="130%" height="170%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="360" rx="20" fill="url(#bannerAura)"/>
+  <rect x="1" y="1" width="1278" height="358" rx="19" stroke="#DCEBFF" stroke-opacity="0.14"/>
+  <rect x="140" y="1" width="1000" height="1.5" fill="url(#bannerRim)"/>
+  <!-- Subtle Q watermark -->
+  <g transform="translate(500,40) scale(2.2)" opacity="0.06">
+    <path d="M 96.4 85.2 A 42 42 0 1 0 77.6 101.6" stroke="#DCEBFF" stroke-width="10"/>
+    <path d="M 67 69 L 76.4 71.6 L 107 102.2 L 98.8 110.4 L 67 69 Z" fill="#DCEBFF"/>
+  </g>
+  <!-- Luminous Geometric FORETHINQ Wordmark -->
+  <g transform="translate(260,115) scale(2.4)" filter="url(#bGlow)" stroke="#EEF5FF" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M4 30V6H19M4 18H17"/>
+    <circle cx="43" cy="18" r="12"/>
+    <path d="M72 30V6H82C86.5 6 89.5 8.5 89.5 12.2C89.5 16 86.5 18.6 82 18.6H72M79.5 18.6L91 33"/>
+    <path d="M108 6H123M108 18H122M108 30H123"/>
+    <path d="M140 6H160M150 6V30"/>
+    <path d="M177 6V30M196 6V30M177 18H196"/>
+    <path d="M214 6V30"/>
+    <path d="M233 30V6L253 30V6"/>
+    <path d="M294.5 24 A 12 12 0 1 0 288.2 29.2"/>
+    <path d="M287 20.5L302 33.5"/>
+  </g>
+  <text x="640" y="274" text-anchor="middle" fill="#93A4BE" font-family="Inter, system-ui, sans-serif" font-size="16" letter-spacing="4.5" font-weight="500">AI AUTOMATION &amp; WORKFLOW SYSTEMS STUDIO</text>
+</svg>

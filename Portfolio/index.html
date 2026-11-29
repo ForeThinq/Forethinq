@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#03050A" />
+  <meta name="description" content="FORETHINQ builds reliable AI automations, lead systems, and workflow pipelines inside your own accounts—fixed price, built for businesses that run on leads." />
+  <title>FORETHINQ — AI Automation &amp; Workflow Systems Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:title" content="FORETHINQ — AI Automation &amp; Workflow Systems Studio" />
+  <meta property="og:description" content="Systems that catch every lead, so nothing slips through. Fixed-price AI automations built inside your own accounts." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Silkscreen:wght@400;700&family=Teko:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            void: {
+              950: '#020408',
+              900: '#04070D',
+              850: '#070B14',
+              800: '#0C121F',
+              700: '#141D2F',
+            },
+            glacial: {
+              50: '#F2F7FF',
+              100: '#DCEBFF',
+              200: '#B8D4FA',
+              300: '#8AB8F4',
+              400: '#609AEF',
+              500: '#3B82F6',
+              muted: '#8E9FB8',
+              dim: '#5E708A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #03050A;
+      --bg-surface: #070B14;
+      --bg-elevated: #0C1220;
+      --border-hairline: rgba(184, 212, 250, 0.09);
+      --border-lit: rgba(184, 212, 250, 0.24);
+      --ink-primary: #F2F7FF;
+      --ink-secondary: #8E9FB8;
+      --glacial-core: #DCEBFF;
+      --glacial-glow: #7EB4F5;
+      --glacial-electric: #5B9BF6;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: var(--ink-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Editorial italic serif with brushed titanium & glacial metallic sheen */
+    .editorial-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      background: linear-gradient(118deg, #FFFFFF 0%, #C5D4E8 26%, #88B6F2 50%, #F4F8FF 74%, #95AECB 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(154, 196, 250, 0.22));
+    }
+
+    /* Hero svh sizing for iOS Safari polish */
+    .hero-section {
+      min-height: 100svh;
+      padding-top: calc(6.5rem + env(safe-area-inset-top));
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* Safe-area navbar & footer */
+    .site-header-wrap {
+      padding-top: calc(0.85rem + env(safe-area-inset-top));
+      padding-left: calc(1rem + env(safe-area-inset-left));
+      padding-right: calc(1rem + env(safe-area-inset-right));
+    }
+
+    .site-footer {
+      padding-bottom: calc(2.75rem + env(safe-area-inset-bottom));
+    }
+
+    /* Cosmic glacial starlight aura matching FORETHINQ brand */
+    .hero-glacial-aura {
+      background:
+        radial-gradient(ellipse 56% 42% at 50% 18%, rgba(126, 180, 245, 0.16), transparent 68%),
+        radial-gradient(ellipse 34% 26% at 50% 34%, rgba(220, 235, 255, 0.08), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(59, 130, 246, 0.08), transparent 72%);
+    }
+
+    .architectural-grid {
+      background-size: 72px 72px;
+      background-image:
+        linear-gradient(to right, rgba(184, 212, 250, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 212, 250, 0.032) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 78% 58% at 50% 28%, #000 28%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 78% 58% at 50% 28%, #000 28%, transparent 100%);
+    }
+
+    /* Floating Frosted Studio Navbar with brushed titanium bevel */
+    .glass-pill-nav {
+      background: linear-gradient(180deg, rgba(16, 22, 34, 0.82) 0%, rgba(6, 10, 18, 0.78) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(206, 222, 244, 0.16);
+      box-shadow:
+        0 14px 42px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(242, 247, 255, 0.22),
+        inset 0 -1px 0 rgba(126, 180, 245, 0.08);
+    }
+
+    /* Single-active scroll-spy pill */
+    .nav-link {
+      position: relative;
+      color: #8E9FB8;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      transition: color 200ms ease, background-color 200ms ease;
+    }
+    .nav-link:hover {
+      color: #F2F7FF;
+    }
+    .nav-link.is-active {
+      color: #F2F7FF;
+      background: rgba(184, 212, 250, 0.11);
+      box-shadow: inset 0 0 0 1px rgba(184, 212, 250, 0.18);
+    }
+
+    /* Luminous wordmark bloom matching GitHub banner */
+    .wordmark-glow {
+      filter: drop-shadow(0 0 14px rgba(154, 198, 252, 0.42)) drop-shadow(0 0 4px rgba(242, 247, 255, 0.35));
+    }
+    .q-logo-glow {
+      filter: drop-shadow(0 0 10px rgba(138, 184, 244, 0.45));
+    }
+
+    /* Infinite capability marquee */
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 40s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Architectural Service Poster Cards — Dark Anodized Titanium Sheen */
+    .service-poster {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(226, 236, 250, 0.055) 0%, rgba(226, 236, 250, 0.01) 36%, rgba(126, 180, 245, 0.03) 68%, rgba(255, 255, 255, 0.04) 100%),
+        linear-gradient(175deg, rgba(14, 20, 33, 0.96) 0%, rgba(5, 8, 15, 0.99) 100%);
+      border: 1px solid rgba(206, 222, 244, 0.12);
+      box-shadow: inset 0 1px 0 rgba(242, 247, 255, 0.13);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 300ms ease;
+    }
+    .service-poster::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 246, 255, 0.62), rgba(138, 184, 244, 0.48), transparent);
+      opacity: 0.45;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+    }
+    .service-poster::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 28%, rgba(235, 244, 255, 0.045) 48%, transparent 66%),
+        radial-gradient(circle at 86% 10%, rgba(164, 202, 248, 0.13), transparent 55%);
+      opacity: 0.72;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+    }
+    .service-poster:hover {
+      transform: translateY(-4px);
+      border-color: rgba(214, 229, 250, 0.34);
+      box-shadow:
+        0 26px 54px -22px rgba(0, 0, 0, 0.95),
+        0 0 32px -12px rgba(154, 198, 252, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+    .service-poster:hover::before,
+    .service-poster:hover::after {
+      opacity: 1;
+    }
+
+    /* Edge-to-edge 2x2 showcase tiles with domain-specific titanium mockups */
+    .project-tile {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(155deg, rgba(226, 238, 255, 0.04) 0%, rgba(7, 11, 20, 0.96) 42%, rgba(4, 7, 13, 0.99) 100%);
+      cursor: pointer;
+      transition: background 280ms ease;
+    }
+    .project-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 68% 50% at 50% 18%, rgba(138, 184, 244, 0.11), transparent 72%);
+      opacity: 0.7;
+      transition: opacity 320ms ease;
+      pointer-events: none;
+    }
+    .project-tile:hover::before {
+      opacity: 1;
+    }
+    .project-visual-stage {
+      background:
+        linear-gradient(145deg, rgba(235, 244, 255, 0.055) 0%, rgba(10, 15, 26, 0.92) 55%, rgba(6, 10, 18, 0.98) 100%);
+      border: 1px solid rgba(206, 222, 244, 0.14);
+      box-shadow:
+        0 18px 40px -20px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(242, 247, 255, 0.16);
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 300ms ease;
+    }
+    .project-tile:hover .project-visual-stage {
+      transform: translateY(-3px);
+      border-color: rgba(214, 229, 250, 0.28);
+      box-shadow:
+        0 24px 48px -20px rgba(0, 0, 0, 0.95),
+        0 0 28px -12px rgba(138, 184, 244, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    /* Process card — brushed dark titanium finish */
+    .process-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(140deg, rgba(230, 240, 252, 0.05) 0%, transparent 45%, rgba(138, 184, 244, 0.04) 100%),
+        linear-gradient(180deg, rgba(13, 19, 32, 0.94) 0%, rgba(6, 10, 18, 0.98) 100%);
+      border: 1px solid rgba(206, 222, 244, 0.13);
+      box-shadow: inset 0 1px 0 rgba(242, 247, 255, 0.14);
+      transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .process-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 244, 255, 0.45), transparent);
+      pointer-events: none;
+    }
+    .process-card:hover {
+      border-color: rgba(214, 229, 250, 0.32);
+      box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    /* Metallic panel utility for metric bar, spec sheet, and contact hub */
+    .metallic-panel {
+      background:
+        linear-gradient(135deg, rgba(230, 240, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 42%, rgba(138, 184, 244, 0.04) 100%),
+        rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(206, 222, 244, 0.14);
+      box-shadow:
+        0 20px 56px -22px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(242, 247, 255, 0.18),
+        inset 0 -1px 0 rgba(126, 180, 245, 0.06);
+    }
+
+    /* Machined chrome text for KPI figures */
+    .metallic-number {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D5E3F5 55%, #8FA9CA 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1), transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 16px mobile form inputs to prevent iOS Safari auto-zoom */
+    .studio-input {
+      font-size: 16px;
+      line-height: 1.5;
+      background: rgba(10, 15, 26, 0.92);
+      border: 1px solid rgba(184, 212, 250, 0.12);
+      color: #F2F7FF;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    .studio-input::placeholder {
+      color: #5E708A;
+    }
+    .studio-input:focus {
+      outline: none;
+      background: rgba(13, 19, 34, 0.98);
+      border-color: rgba(138, 184, 244, 0.65);
+      box-shadow: 0 0 0 3px rgba(126, 180, 245, 0.16);
+    }
+
+    /* Primary machined silver-titanium button with specular sweep */
+    .btn-starlight {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #FFFFFF 0%, #E3EEF9 38%, #BDD6F4 74%, #E8F2FF 100%);
+      color: #03050A;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 10px 30px -8px rgba(168, 206, 252, 0.48),
+        inset 0 1px 0 #FFFFFF,
+        inset 0 -1px 2px rgba(72, 108, 158, 0.28);
+      transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+    }
+    .btn-starlight::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -110%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.72) 50%, transparent 80%);
+      transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-starlight:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 36px -8px rgba(146, 192, 250, 0.68),
+        inset 0 1px 0 #FFFFFF;
+      filter: brightness(1.03);
+    }
+    .btn-starlight:hover::after {
+      left: 135%;
+    }
+
+    /* Drawer transitions */
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .project-tile img, .service-poster, .btn-starlight { transition: none; }
+    }
+
+    /* =========================================================
+       EXACT VISIONQUEST-CHOREOGRAPHED TITLE SEQUENCE
+       Beat 1: Centered Q ember ignition -> electric sapphire snap
+       Beat 2: Q glides to wordmark slot as plasma wisps sweep
+       Beat 3: Out-of-order letter emergence w/ crimson-blue split
+       Beat 4: Traveling white starlight spark across letterforms
+       Beat 5: Clean chromatic-silver hold -> dissolve to Hero
+       ========================================================= */
+    .vq-intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 780ms cubic-bezier(0.22, 1, 0.36, 1), visibility 780ms ease;
+    }
+    .vq-intro-overlay.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Single-line wordmark where Q starts centered then glides into its final slot */
+    .vq-q-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vqQJourney 2350ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+    }
+    .vq-q-path {
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      animation: vqQIgnite 2100ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+    }
+    @keyframes vqQJourney {
+      0% { transform: translate(-128px, 0) scale(1.38); }
+      52% { transform: translate(-128px, 0) scale(1.32); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes vqQIgnite {
+      0% {
+        stroke-dashoffset: 140;
+        stroke: #FF9472;
+        filter: drop-shadow(0 0 20px rgba(255, 86, 64, 1)) drop-shadow(0 0 8px rgba(255, 196, 140, 0.95));
+      }
+      38% {
+        stroke-dashoffset: 0;
+        stroke: #FFC9B0;
+        filter: drop-shadow(0 0 26px rgba(240, 74, 62, 0.95)) drop-shadow(0 0 10px rgba(255, 220, 195, 0.9));
+      }
+      62% {
+        stroke-dashoffset: 0;
+        stroke: #DCEBFF;
+        filter: drop-shadow(0 0 18px rgba(78, 138, 255, 1)) drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+      }
+      100% {
+        stroke-dashoffset: 0;
+        stroke: #EEF5FF;
+        filter: drop-shadow(-0.7px 0 3px rgba(220, 92, 108, 0.38)) drop-shadow(0.9px 0 8px rgba(96, 152, 255, 0.72));
+      }
+    }
+
+    /* Out-of-order letter emergence: crimson-orange ember burst -> electric sapphire -> steady metallic chrome */
+    .vq-letter {
+      stroke-dasharray: 130;
+      stroke-dashoffset: 130;
+      opacity: 0;
+      animation: vqLetterEmerge 1350ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 1500ms) forwards;
+    }
+    @keyframes vqLetterEmerge {
+      0% {
+        stroke-dashoffset: 130;
+        opacity: 0;
+        stroke: #FFA07A;
+        filter: drop-shadow(-4px 0 14px rgba(245, 78, 72, 1)) drop-shadow(4px 0 14px rgba(76, 142, 255, 0.95));
+      }
+      32% {
+        opacity: 1;
+        stroke: #FFD0BA;
+        filter: drop-shadow(-3px 0 18px rgba(240, 76, 82, 0.95)) drop-shadow(3px 0 16px rgba(88, 152, 255, 0.95));
+      }
+      68% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+        stroke: #E4F0FF;
+        filter: drop-shadow(-1.5px 0 8px rgba(225, 86, 98, 0.55)) drop-shadow(2px 0 14px rgba(90, 152, 255, 0.9));
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+        stroke: #EEF5FF;
+        filter: drop-shadow(-0.7px 0 3px rgba(220, 92, 108, 0.36)) drop-shadow(0.9px 0 8px rgba(96, 152, 255, 0.68));
+      }
+    }
+
+    /* Beat 4: Traveling bright white starlight spark along the wordmark (like 00:06 in reference video) */
+    .vq-travel-spark {
+      opacity: 0;
+      animation: vqSparkTravel 1150ms cubic-bezier(0.4, 0, 0.2, 1) 3450ms forwards;
+    }
+    @keyframes vqSparkTravel {
+      0% { opacity: 0; transform: translate(4px, 18px) scale(0.4); }
+      12% { opacity: 1; transform: translate(42px, 12px) scale(1.25); }
+      45% { opacity: 1; transform: translate(152px, 18px) scale(1.35); }
+      82% { opacity: 1; transform: translate(294px, 24px) scale(1.2); }
+      100% { opacity: 0; transform: translate(310px, 34px) scale(0.2); }
+    }
+
+    /* Ambient Hero Wordmark & Navbar Subtle Glint */
+    .vq-hero-wordmark {
+      position: relative;
+      cursor: pointer;
+    }
+    .vq-hero-wordmark .vq-shimmer-bar {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: -30%;
+      width: 26%;
+      background: linear-gradient(100deg, transparent 0%, rgba(235, 95, 105, 0.24) 32%, rgba(255, 255, 255, 0.72) 50%, rgba(110, 175, 255, 0.38) 68%, transparent 100%);
+      filter: blur(6px);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: vqGlintSweep 6.2s cubic-bezier(0.4, 0, 0.2, 1) 1.5s infinite;
+    }
+    @keyframes vqGlintSweep {
+      0%, 62% { left: -35%; opacity: 0; }
+      72% { opacity: 1; }
+      100% { left: 118%; opacity: 0; }
+    }
+
+    /* Subtle navbar Q spark pulse & hover chromatic flash */
+    .nav-spark-star {
+      transform-origin: 52.2px 53.6px;
+      animation: navSparkPulse 4.2s ease-in-out infinite;
+    }
+    @keyframes navSparkPulse {
+      0%, 100% { opacity: 0.82; transform: scale(0.92) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.16) rotate(45deg); }
+    }
+    .brand-link:hover .wordmark-glow {
+      filter: drop-shadow(-1.5px 0 6px rgba(235, 90, 100, 0.55)) drop-shadow(1.5px 0 10px rgba(110, 175, 255, 0.88));
+      transition: filter 260ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vq-intro-overlay { display: none !important; }
+      .vq-letter, .vq-q-group, .vq-q-path, .vq-travel-spark, .vq-shimmer-bar, .nav-spark-star {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* =========================================================
+       HEADING-RELATED AMBIENT BACKGROUND ANIMATIONS
+       (All 9 Services + All 11 Projects)
+       ========================================================= */
+    .card-bg-anim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.78;
+      mask-image: linear-gradient(195deg, #000 0%, rgba(0, 0, 0, 0.85) 48%, rgba(0, 0, 0, 0.14) 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(195deg, #000 0%, rgba(0, 0, 0, 0.85) 48%, rgba(0, 0, 0, 0.14) 86%, transparent 100%);
+      transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-poster:hover .card-bg-anim,
+    .project-tile:hover .card-bg-anim {
+      opacity: 1;
+    }
+    .service-stage-anim {
+      position: relative;
+      height: 112px;
+      margin: -0.25rem -0.25rem 1.15rem -0.25rem;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 85% at 50% 45%, rgba(126, 180, 245, 0.09), transparent 72%),
+        rgba(3, 6, 12, 0.78);
+      border: 1px solid rgba(206, 222, 244, 0.11);
+      box-shadow: inset 0 1px 0 rgba(242, 247, 255, 0.1);
+    }
+    @keyframes bgTypingDot {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0px); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    @keyframes bgRadarSweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .anim-dot { animation: bgTypingDot 1.5s ease-in-out infinite; }
+    .anim-radar { transform-box: fill-box; transform-origin: center; animation: bgRadarSweep 4.8s linear infinite; }
+
+    @keyframes bgDashFlow {
+      0% { stroke-dashoffset: 64; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes bgScanY {
+      0%, 100% { transform: translateY(0px); opacity: 0.25; }
+      50% { transform: translateY(112px); opacity: 0.9; }
+    }
+    @keyframes bgPulseSoft {
+      0%, 100% { opacity: 0.28; transform: scale(0.95); }
+      50% { opacity: 0.9; transform: scale(1.06); }
+    }
+    @keyframes bgBarGrow {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.45; }
+      50% { transform: scaleY(1); opacity: 0.95; }
+    }
+    @keyframes bgFloatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes bgOrbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes bgSlideRow {
+      0% { transform: translateX(-18px); opacity: 0.2; }
+      50% { transform: translateX(6px); opacity: 0.85; }
+      100% { transform: translateX(-18px); opacity: 0.2; }
+    }
+    @keyframes bgRippleOut {
+      0% { r: 10; opacity: 0.75; }
+      100% { r: 52; opacity: 0; }
+    }
+
+    .anim-dash { stroke-dasharray: 8 8; animation: bgDashFlow 3.4s linear infinite; }
+    .anim-dash-fast { stroke-dasharray: 6 10; animation: bgDashFlow 2.1s linear infinite; }
+    .anim-scan { animation: bgScanY 3.8s ease-in-out infinite; }
+    .anim-pulse { transform-box: fill-box; transform-origin: center; animation: bgPulseSoft 3.2s ease-in-out infinite; }
+    .anim-bar { transform-box: fill-box; transform-origin: bottom; animation: bgBarGrow 2.6s ease-in-out infinite; }
+    .anim-float { animation: bgFloatY 4.4s ease-in-out infinite; }
+    .anim-orbit { transform-box: fill-box; transform-origin: center; animation: bgOrbitSpin 16s linear infinite; }
+    .anim-slide { animation: bgSlideRow 4.2s ease-in-out infinite; }
+    .anim-ripple { animation: bgRippleOut 3.4s ease-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-dash, .anim-dash-fast, .anim-scan, .anim-pulse, .anim-bar, .anim-float, .anim-orbit, .anim-slide, .anim-ripple {
+        animation: none !important;
+      }
+    }
+
+    /* =========================================================
+       CUSTOM TYPOGRAPHY: MACHINE BOLD + 3D EXTRUSION & VISITOR TT2 BRK
+       (FORETHINQ SVG Wordmark & Q Emblem remain untouched)
+       ========================================================= */
+    .font-machine-3d {
+      font-family: 'Machine Bold', 'ITC Machine', 'Chakra Petch', 'Teko', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      color: #F4F8FF;
+      text-shadow:
+        0 1px 0 #B6CCE8,
+        0 2px 0 #7E9EC6,
+        0 3px 0 #4B6B94,
+        0 4px 0 #2A4366,
+        0 5px 0 #182A44,
+        0 6px 0 #0D1829,
+        0 10px 22px rgba(2, 6, 14, 0.92),
+        0 0 26px rgba(138, 184, 244, 0.24);
+    }
+
+    /* Keep italic emphasis readable with matching 3D glacial-chrome depth */
+    .font-machine-3d .editorial-italic {
+      font-family: 'Machine Bold', 'ITC Machine', 'Chakra Petch', 'Teko', sans-serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #B8D8FF;
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+      text-shadow:
+        0 1px 0 #8AB8F4,
+        0 2px 0 #568AD4,
+        0 3px 0 #315B9B,
+        0 4px 0 #1E3D6E,
+        0 5px 0 #112547,
+        0 6px 0 #081326,
+        0 10px 24px rgba(56, 130, 246, 0.35);
+    }
+
+    .font-visitor {
+      font-family: 'Visitor TT2 BRK', 'Silkscreen', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Apply Visitor TT2 BRK to all Navigation texts */
+    .nav-link,
+    [data-mobile-link],
+    #nav-cta-btn {
+      font-family: 'Visitor TT2 BRK', 'Silkscreen', monospace;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .nav-link {
+      font-size: 13px;
+    }
+    #nav-cta-btn {
+      font-size: 12px;
+    }
+
+    /* Apply Machine Bold 3D (subtle) to h1, h2 and Visitor TT2 BRK to h3 & section subheadings */
+    h1, h2 {
+      font-family: 'Machine Bold', 'ITC Machine', 'Chakra Petch', 'Teko', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    h3 {
+      font-family: 'Visitor TT2 BRK', 'Silkscreen', monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="bg-void-900 text-glacial-50 selection:bg-glacial-300/30 selection:text-glacial-50">
+
+  <!-- =========================================================
+       CINEMATIC VISIONQUEST-CHOREOGRAPHED INTRO (Q → FORETHINQ)
+       ========================================================= -->
+  <div id="vq-intro" class="vq-intro-overlay" aria-hidden="true">
+    <canvas id="vq-particles" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="relative z-10 w-full max-w-3xl px-6 flex flex-col items-center">
+      <!-- Single-line FORETHINQ wordmark: Q ignites centered, glides right, letters emerge out-of-order, spark glides across -->
+      <svg id="vq-intro-wordmark" viewBox="0 0 326 44" class="w-full max-w-[540px] h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="vqSparkHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="38%" stop-color="#C8E2FF" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#609AEF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g stroke-width="1.85" stroke-linecap="square" stroke-linejoin="miter">
+          <!-- F (emerges 3rd) -->
+          <path class="vq-letter" style="--d: 1850ms" d="M8 34V8H24M8 21H22"/>
+          <!-- O (emerges 1st, like O in VisionQuest) -->
+          <circle class="vq-letter" style="--d: 1580ms" cx="49" cy="21" r="12.5"/>
+          <!-- R (extended leg, emerges 5th) -->
+          <path class="vq-letter" style="--d: 2180ms" d="M79 34V8H89.5C94.2 8 97.4 10.6 97.4 14.5C97.4 18.4 94.2 21 89.5 21H79M87 21L99 36.5"/>
+          <!-- E (iconic stemless 3 bars, emerges 2nd, like E in VisionQuest) -->
+          <path class="vq-letter" style="--d: 1700ms" d="M116 8H132M116 21H131M116 34H132"/>
+          <!-- T (emerges 6th) -->
+          <path class="vq-letter" style="--d: 2300ms" d="M149 8H170M159.5 8V34"/>
+          <!-- H (emerges 4th) -->
+          <path class="vq-letter" style="--d: 2020ms" d="M187 8V34M207 8V34M187 21H207"/>
+          <!-- I (emerges 7th) -->
+          <path class="vq-letter" style="--d: 2420ms" d="M225 8V34"/>
+          <!-- N (emerges 8th) -->
+          <path class="vq-letter" style="--d: 2540ms" d="M244 34V8L265 34V8"/>
+          <!-- Q (ignites FIRST at center, then glides smoothly to its final wordmark slot!) -->
+          <g class="vq-q-group">
+            <path class="vq-q-path" d="M306.5 27.2 A 12.5 12.5 0 1 0 300 32.8"/>
+            <path class="vq-q-path" d="M298.5 23.5L314.5 37"/>
+          </g>
+        </g>
+
+        <!-- Traveling Starlight Spark (Beat 4, matching 00:06 spark in video) -->
+        <g class="vq-travel-spark">
+          <circle cx="0" cy="0" r="10" fill="url(#vqSparkHalo)"/>
+          <path d="M0 -6.5L1.1 -1.1L6.5 0L1.1 1.1L0 6.5L-1.1 1.1L-6.5 0L-1.1 -1.1L0 -6.5Z" fill="#FFFFFF"/>
+        </g>
+      </svg>
+    </div>
+
+    <button id="vq-skip-btn" type="button" class="absolute bottom-8 text-[11px] uppercase tracking-[0.22em] text-glacial-muted/65 hover:text-glacial-50 transition-colors">
+      Skip Intro
+    </button>
+  </div>
+
+  <!-- =========================================================
+       FLOATING FROSTED NAVBAR WITH SINGLE-ACTIVE SCROLL-SPY
+       ========================================================= -->
+  <header id="site-header" class="site-header-wrap fixed top-0 left-0 right-0 z-40 pointer-events-none">
+    <div class="max-w-6xl mx-auto pointer-events-auto glass-pill-nav rounded-full px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand: Improved Q Emblem + Geometric FORETHINQ Wordmark -->
+      <a href="#top" class="brand-link flex items-center gap-2.5 group focus:outline-none pl-1" aria-label="FORETHINQ Home">
+        <!-- Custom Q Logo matching Final Q logo.jpg (broken geometric ring + diagonal slash + starlight spark) -->
+        <svg viewBox="0 0 64 64" class="w-8 h-8 q-logo-glow flex-shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="navQGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7EAEE8"/>
+              <stop offset="28%" stop-color="#F6FAFF"/>
+              <stop offset="56%" stop-color="#A8C4E4"/>
+              <stop offset="82%" stop-color="#EEF5FF"/>
+              <stop offset="100%" stop-color="#79ACE8"/>
+            </linearGradient>
+            <radialGradient id="navSparkGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="40%" stop-color="#A8D1FF" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#609AEF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Open geometric Q ring (gap cleanly carved at bottom-right) -->
+          <path d="M 48.2 42.6 A 21 21 0 1 0 38.8 50.8" stroke="url(#navQGrad)" stroke-width="5.2" stroke-linecap="butt"/>
+          <!-- Tapered diagonal tail cutting through the gap -->
+          <path d="M 33.5 34.5 L 38.2 35.8 L 53.5 51.1 L 49.4 55.2 L 33.5 34.5 Z" fill="url(#navQGrad)"/>
+          <!-- Luminous starlight spark at tail tip -->
+          <circle cx="52.2" cy="53.6" r="6.5" fill="url(#navSparkGrad)"/>
+          <path class="nav-spark-star" d="M52.2 48.4L53.1 52.7L57.4 53.6L53.1 54.5L52.2 58.8L51.3 54.5L47.0 53.6L51.3 52.7L52.2 48.4Z" fill="#FFFFFF"/>
+        </svg>
+
+        <!-- Custom Geometric FORETHINQ Wordmark matching Animated Forethinq Wordmark.jpg -->
+        <svg viewBox="0 0 318 34" class="h-[15px] sm:h-[17px] w-auto wordmark-glow" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FORETHINQ">
+          <g stroke="#EEF5FF" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter">
+            <!-- F -->
+            <path d="M4 28V6H19M4 17H17"/>
+            <!-- O -->
+            <circle cx="43" cy="17" r="11"/>
+            <!-- R (with extended leg) -->
+            <path d="M72 28V6H82C86.5 6 89.5 8.5 89.5 12.2C89.5 15.9 86.5 18.4 82 18.4H72M79.5 18.4L91 31"/>
+            <!-- E (iconic stemless 3 floating bars) -->
+            <path d="M108 6H123M108 17H122M108 28H123"/>
+            <!-- T -->
+            <path d="M140 6H160M150 6V28"/>
+            <!-- H -->
+            <path d="M177 6V28M196 6V28M177 17H196"/>
+            <!-- I -->
+            <path d="M214 6V28"/>
+            <!-- N -->
+            <path d="M233 28V6L253 28V6"/>
+            <!-- Q (open ring at bottom-right + diagonal tail) -->
+            <path d="M294.5 22.8 A 11.5 11.5 0 1 0 288.2 27.9"/>
+            <path d="M287 19.5L302 32"/>
+          </g>
+        </svg>
+      </a>
+
+      <!-- Desktop Single-Active Scroll-Spy Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1 text-[13px] font-medium">
+        <a href="#services" data-spy-link="services" class="nav-link">Services</a>
+        <a href="#work" data-spy-link="work" class="nav-link">Work</a>
+        <a href="#why-us" data-spy-link="why-us" class="nav-link">Why Us</a>
+        <a href="#contact" data-spy-link="contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <a href="#contact" id="nav-cta-btn" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide btn-starlight">
+          <span>Start a Project</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <button id="mobile-menu-open" type="button" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-glacial-200/15 bg-void-800/80 text-glacial-50 hover:border-glacial-200/35 transition-colors" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+    <aside class="drawer-panel absolute top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-void-850 border-l border-glacial-200/10 flex flex-col justify-between p-6" style="padding-top: calc(1.5rem + env(safe-area-inset-top)); padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-glacial-200/10">
+          <div class="flex items-center gap-2.5">
+            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" aria-hidden="true">
+              <path d="M 48.2 42.6 A 21 21 0 1 0 38.8 50.8" stroke="#DCEBFF" stroke-width="5.5"/>
+              <path d="M 33.5 34.5 L 38.2 35.8 L 53.5 51.1 L 49.4 55.2 L 33.5 34.5 Z" fill="#DCEBFF"/>
+              <circle cx="52.2" cy="53.6" r="2.4" fill="#FFFFFF"/>
+            </svg>
+            <span class="text-xs font-semibold tracking-[0.22em] text-glacial-50">FORETHINQ</span>
+          </div>
+          <button id="mobile-menu-close" type="button" class="w-9 h-9 rounded-full border border-glacial-200/15 flex items-center justify-center text-glacial-muted hover:text-glacial-50" aria-label="Close navigation menu">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-1.5" aria-label="Mobile Primary">
+          <a href="#services" data-mobile-link class="px-3.5 py-3 rounded-xl text-base font-medium text-glacial-50 hover:bg-glacial-200/10 transition-colors">Services</a>
+          <a href="#work" data-mobile-link class="px-3.5 py-3 rounded-xl text-base font-medium text-glacial-50 hover:bg-glacial-200/10 transition-colors">Work</a>
+          <a href="#why-us" data-mobile-link class="px-3.5 py-3 rounded-xl text-base font-medium text-glacial-50 hover:bg-glacial-200/10 transition-colors">Why Us</a>
+          <a href="#contact" data-mobile-link class="px-3.5 py-3 rounded-xl text-base font-medium text-glacial-50 hover:bg-glacial-200/10 transition-colors">Contact</a>
+        </nav>
+      </div>
+
+      <div class="space-y-4 pt-6 border-t border-glacial-200/10">
+        <a href="#contact" data-mobile-link class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-sm font-semibold btn-starlight">
+          Start a Project
+        </a>
+        <div class="flex items-center justify-between text-xs text-glacial-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            Available Worldwide
+          </span>
+          <a href="https://github.com/ForeThinq" target="_blank" rel="noopener noreferrer" class="hover:text-glacial-100 transition-colors">GitHub ↗</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="top">
+
+    <!-- 1. CENTERED EDITORIAL HERO -->
+    <section class="hero-section relative flex flex-col items-center justify-center text-center px-5 sm:px-8 overflow-hidden">
+      <!-- Cosmic Glacial Aura + Architectural Grid -->
+      <div class="hero-glacial-aura absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="architectural-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Subtle Monumental Q Ring Watermark behind Hero -->
+      <svg viewBox="0 0 400 400" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] h-auto opacity-[0.045] pointer-events-none select-none" fill="none" aria-hidden="true">
+        <path d="M 301 266 A 132 132 0 1 0 242 317" stroke="#DCEBFF" stroke-width="14"/>
+        <path d="M 214 218 L 238 224 L 336 322 L 315 343 L 214 218 Z" fill="#DCEBFF"/>
+      </svg>
+
+      <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+        <!-- Luminous Signature Wordmark Banner (click to replay VisionQuest ignition) -->
+        <div class="mb-7 flex flex-col items-center gap-5">
+          <button id="replay-vq-btn" type="button" title="Replay FORETHINQ title animation" class="vq-hero-wordmark overflow-hidden px-3 py-1.5 rounded-xl focus:outline-none group">
+            <span class="vq-shimmer-bar" aria-hidden="true"></span>
+            <svg viewBox="0 0 318 36" class="h-5 sm:h-6 w-auto wordmark-glow transition-transform duration-300 group-hover:scale-[1.03]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FORETHINQ — Replay Title Animation">
+              <g stroke="#EEF5FF" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M4 29V6H19M4 17.5H17"/>
+                <circle cx="43" cy="17.5" r="11.5"/>
+                <path d="M72 29V6H82C86.5 6 89.5 8.5 89.5 12.2C89.5 15.9 86.5 18.4 82 18.4H72M79.5 18.4L91 32"/>
+                <path d="M108 6H123M108 17.5H122M108 29H123"/>
+                <path d="M140 6H160M150 6V29"/>
+                <path d="M177 6V29M196 6V29M177 17.5H196"/>
+                <path d="M214 6V29"/>
+                <path d="M233 29V6L253 29V6"/>
+                <path d="M294.5 23.4 A 11.5 11.5 0 1 0 288.2 28.5"/>
+                <path d="M287 20L302 32.5"/>
+              </g>
+            </svg>
+          </button>
+
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-glacial-200/15 bg-void-800/75 backdrop-blur-md text-xs font-medium text-glacial-muted">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-glacial-300 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-glacial-200"></span>
+            </span>
+            <span>Available for new projects</span>
+            <span class="text-glacial-200/20">•</span>
+            <span class="text-glacial-100">Fixed price · Working worldwide</span>
+          </div>
+        </div>
+
+        <!-- Monumental Editorial Headline (Inter + Instrument Serif italic) -->
+        <h1 class="font-machine-3d text-[2.35rem] sm:text-5xl lg:text-[4.15rem] leading-[1.08] text-glacial-50">
+          Systems that catch every lead, so nothing
+          <span class="editorial-italic font-normal pr-1">slips through.</span>
+        </h1>
+
+        <!-- Client-Friendly Subheadline -->
+        <p class="mt-6 max-w-2xl text-base sm:text-[17px] text-glacial-muted leading-relaxed font-normal">
+          FORETHINQ engineers custom AI automations, lead-qualification pipelines, and operational assistants—built directly inside your own accounts, verified with deterministic code, and protected by instant failure alerts.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+          <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold btn-starlight">
+            <span>Book a Fixed-Price Audit</span>
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#work" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium border border-glacial-200/15 bg-glacial-200/[0.04] text-glacial-100 hover:bg-glacial-200/[0.09] hover:border-glacial-200/30 transition-all">
+            <span>Explore Live Work</span>
+          </a>
+        </div>
+
+        <!-- Sleek Hairline Studio Metric Bar -->
+        <div class="mt-16 w-full max-w-2xl rounded-2xl metallic-panel backdrop-blur-md grid grid-cols-3 divide-x divide-glacial-200/12 py-5 px-2">
+          <div class="px-3">
+            <p class="text-xl sm:text-2xl font-semibold metallic-number tracking-tight">9</p>
+            <p class="text-[11px] sm:text-xs text-glacial-muted mt-1">Core Automation Systems</p>
+          </div>
+          <div class="px-3">
+            <p class="text-xl sm:text-2xl font-semibold metallic-number tracking-tight">100%</p>
+            <p class="text-[11px] sm:text-xs text-glacial-muted mt-1">Built in Your Accounts</p>
+          </div>
+          <div class="px-3">
+            <p class="text-xl sm:text-2xl font-semibold metallic-number tracking-tight">Fixed</p>
+            <p class="text-[11px] sm:text-xs text-glacial-muted mt-1">Upfront Scope &amp; Paid Tests</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INFINITE CAPABILITY MARQUEE -->
+    <section aria-label="Capabilities" class="py-5 border-y border-glacial-200/10 bg-void-850/75">
+      <div class="marquee-mask overflow-hidden">
+        <div class="marquee-track items-center gap-10 pr-10 text-xs sm:text-[13px] font-medium tracking-[0.15em] uppercase text-glacial-muted">
+          <!-- Set 1 -->
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Lead-Flow Automation</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>WhatsApp AI Assistants</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Email Triage &amp; Drafts</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>Invoice &amp; Document Reading</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>AI Data Cleanup</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>Scheduled Executive Reports</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Grounded FAQ Chatbots</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>Inbound Voice Receptionists</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Workflow Rescues</span>
+          <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>n8n · Make · Gemini · Python</span>
+          <!-- Set 2 (seamless duplicate) -->
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Lead-Flow Automation</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>WhatsApp AI Assistants</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Email Triage &amp; Drafts</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>Invoice &amp; Document Reading</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>AI Data Cleanup</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>Scheduled Executive Reports</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Grounded FAQ Chatbots</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>Inbound Voice Receptionists</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-200"></span>Workflow Rescues</span>
+          <span class="inline-flex items-center gap-3" aria-hidden="true"><span class="w-1.5 h-1.5 rotate-45 bg-glacial-400"></span>n8n · Make · Gemini · Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISUAL POSTER GRID FOR ALL 9 SERVICES -->
+    <section id="services" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto scroll-mt-20">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="max-w-2xl">
+          <p class="font-visitor text-[11px] text-glacial-300 mb-3">Capabilities</p>
+          <h2 class="font-machine-3d text-2xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] text-glacial-50">
+            Nine focused systems engineered for
+            <span class="editorial-italic pr-1">measurable relief.</span>
+          </h2>
+        </div>
+        <p class="max-w-md text-sm sm:text-[15px] text-glacial-muted leading-relaxed">
+          Every workflow is scoped to eliminate manual bottlenecks—capturing leads, qualifying inquiries, cleaning data, and keeping your team in full control.
+        </p>
+      </div>
+
+      <!-- 9-Card Architectural Studio Poster Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Intentional Scope Discipline Bar -->
+      <div class="reveal mt-8 p-5 sm:p-6 rounded-2xl border border-glacial-200/10 bg-void-850/85 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <span class="mt-0.5 flex-shrink-0 w-9 h-9 rounded-xl bg-glacial-300/10 border border-glacial-200/20 flex items-center justify-center text-glacial-200">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18.2 16.2 A 8 8 0 1 0 14.5 19.3" stroke="currentColor" stroke-width="2"/>
+              <path d="M13 13L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-medium text-glacial-50">Focused by design—so what we ship stays reliable.</p>
+            <p class="text-xs sm:text-sm text-glacial-muted mt-1 leading-relaxed">
+              We specialize exclusively in operational workflows and inbound assistants. We intentionally do not build outbound cold-calling bots, healthcare voice agents, anti-bot scraping, or full custom web/mobile apps.
+            </p>
+          </div>
+        </div>
+        <a href="#contact" class="flex-shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-glacial-200 hover:text-glacial-50 transition-colors whitespace-nowrap">
+          Not sure if yours fits? Ask →
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. FILTERABLE 2×2 EDGE-TO-EDGE PROJECT SHOWCASE -->
+    <section id="work" class="pt-20 pb-24 sm:pt-28 sm:pb-32 border-t border-glacial-200/10 scroll-mt-20">
+      <!-- Header & Filter Controls -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 mb-12">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="font-visitor text-[11px] text-glacial-300 mb-3">Selected Work</p>
+            <h2 class="font-machine-3d text-2xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] text-glacial-50">
+              Real production demos,
+              <span class="editorial-italic pr-1">built to inspect.</span>
+            </h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Edge-to-Edge 2×2 Showcase Grid -->
+      <div id="projects-grid" class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- 5. ASYMMETRIC "WHY US" SECTION -->
+    <section id="why-us" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Sticky Editorial Column -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+          <p class="font-visitor text-[11px] text-glacial-300 mb-3">Why FORETHINQ</p>
+          <h2 class="font-machine-3d text-2xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] text-glacial-50">
+            Built for clarity,
+            <span class="editorial-italic pr-1">owned by you.</span>
+          </h2>
+          <p class="mt-5 text-sm sm:text-[15px] text-glacial-muted leading-relaxed">
+            Most automation agencies lock your workflows behind opaque retainers and fragile prompts. We work differently: deterministic code where accuracy matters, AI only where language matters, and complete ownership inside your own tools.
+          </p>
+
+          <!-- Commercial Clarity Spec Sheet -->
+          <div class="mt-8 rounded-2xl metallic-panel divide-y divide-glacial-200/10">
+            <div class="flex items-center justify-between px-6 py-4 text-sm">
+              <span class="text-glacial-muted">Pricing Model</span>
+              <span class="font-medium text-glacial-50">Fixed price upfront</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4 text-sm">
+              <span class="text-glacial-muted">Low-Risk Start</span>
+              <span class="font-medium text-glacial-50">Small paid test welcome</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4 text-sm">
+              <span class="text-glacial-muted">Availability</span>
+              <span class="font-medium text-glacial-50">Worldwide · Wise / UPI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Asymmetric Staggered Process Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <article class="process-card reveal p-7 rounded-2xl flex flex-col justify-between min-h-[248px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono tracking-[0.18em] text-glacial-300">01 / AUDIT</span>
+              <span class="w-8 h-8 rounded-full border border-glacial-200/20 bg-glacial-300/10 flex items-center justify-center text-glacial-100 text-xs">◇</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-visitor text-[15px] text-glacial-50 leading-snug">Map the real leaks first</h3>
+              <p class="mt-2.5 text-sm text-glacial-muted leading-relaxed">
+                Before building anything, we trace where leads, replies, or operational data are slipping through today—so we automate the highest-leverage step first.
+              </p>
+            </div>
+          </article>
+
+          <article class="process-card reveal sm:translate-y-8 p-7 rounded-2xl flex flex-col justify-between min-h-[248px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono tracking-[0.18em] text-glacial-200">02 / SCOPE</span>
+              <span class="w-8 h-8 rounded-full border border-glacial-200/20 bg-glacial-300/10 flex items-center justify-center text-glacial-100 text-xs">◈</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-visitor text-[15px] text-glacial-50 leading-snug">Fixed price before code</h3>
+              <p class="mt-2.5 text-sm text-glacial-muted leading-relaxed">
+                You review and approve an exact scope and fixed quote before work starts. Want to verify quality first? Start with a small, scoped paid test.
+              </p>
+            </div>
+          </article>
+
+          <article class="process-card reveal p-7 rounded-2xl flex flex-col justify-between min-h-[248px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono tracking-[0.18em] text-glacial-300">03 / BUILD</span>
+              <span class="w-8 h-8 rounded-full border border-glacial-200/20 bg-glacial-300/10 flex items-center justify-center text-glacial-100 text-xs">⬡</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-visitor text-[15px] text-glacial-50 leading-snug">Inside your own accounts</h3>
+              <p class="mt-2.5 text-sm text-glacial-muted leading-relaxed">
+                Every workflow runs inside your own n8n or Make instance, CRM, inbox, and WhatsApp Business account. You retain 100% ownership from day one.
+              </p>
+            </div>
+          </article>
+
+          <article class="process-card reveal sm:translate-y-8 p-7 rounded-2xl flex flex-col justify-between min-h-[248px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono tracking-[0.18em] text-glacial-200">04 / HANDOVER</span>
+              <span class="w-8 h-8 rounded-full border border-glacial-200/20 bg-glacial-300/10 flex items-center justify-center text-glacial-100 text-xs">✦</span>
+            </div>
+            <div class="mt-8">
+              <h3 class="font-visitor text-[15px] text-glacial-50 leading-snug">Alerts, docs &amp; walkthrough</h3>
+              <p class="mt-2.5 text-sm text-glacial-muted leading-relaxed">
+                No silent failures. Every delivery ships with automated error alerts, clear documentation, a recorded walkthrough video, and post-launch fix support.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DUAL-TAB CONTACT HUB -->
+    <section id="contact" class="py-24 sm:py-32 px-5 sm:px-8 border-t border-glacial-200/10 bg-void-850/45 scroll-mt-20">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-12">
+          <p class="font-visitor text-[11px] text-glacial-300 mb-3">Start a Conversation</p>
+          <h2 class="font-machine-3d text-2xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] text-glacial-50">
+            Ready to close the gaps in your
+            <span class="editorial-italic pr-1">operations?</span>
+          </h2>
+          <p class="mt-4 max-w-xl mx-auto text-sm sm:text-[15px] text-glacial-muted">
+            Share what you want to automate—we’ll reply with a clear audit plan and fixed-price quote, or scope a quick paid test.
+          </p>
+        </div>
+
+        <!-- Dual-Tab Console Card -->
+        <div class="reveal rounded-3xl metallic-panel overflow-hidden">
+          <!-- Segmented Tab Switcher -->
+          <div class="grid grid-cols-2 border-b border-glacial-200/10 bg-void-850/90 p-1.5 gap-1.5" role="tablist" aria-label="Contact options">
+            <button id="tab-inquiry-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-inquiry" class="contact-tab-btn py-3 px-4 rounded-2xl text-sm font-semibold transition-all bg-void-800 text-glacial-50 border border-glacial-200/15 shadow-sm">
+              Submit Inquiry
+            </button>
+            <button id="tab-email-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-email" class="contact-tab-btn py-3 px-4 rounded-2xl text-sm font-medium transition-all text-glacial-muted hover:text-glacial-50 border border-transparent">
+              Send Email
+            </button>
+          </div>
+
+          <!-- TAB 1: SUBMIT INQUIRY (Google Apps Script Webhook) -->
+          <div id="panel-inquiry" role="tabpanel" aria-labelledby="tab-inquiry-btn" class="p-6 sm:p-10">
+            <form id="inquiry-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inq-name" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">Your Name</label>
+                  <input id="inq-name" name="name" type="text" required autocomplete="name" placeholder="Alex Morgan" class="studio-input w-full rounded-xl px-4 py-3" />
+                </div>
+                <div>
+                  <label for="inq-email" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">Work Email</label>
+                  <input id="inq-email" name="email" type="email" required autocomplete="email" placeholder="alex@company.com" class="studio-input w-full rounded-xl px-4 py-3" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inq-service" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">Primary Service</label>
+                  <select id="inq-service" name="service" class="studio-input w-full rounded-xl px-4 py-3">
+                    <option value="Lead-Flow Automation">Lead-Flow Automation</option>
+                    <option value="Email Triage & Draft Replies">Email Triage &amp; Draft Replies</option>
+                    <option value="WhatsApp AI Assistants">WhatsApp AI Assistants</option>
+                    <option value="Invoice & Document Reading">Invoice &amp; Document Reading</option>
+                    <option value="AI Data Extraction & Cleanup">AI Data Extraction &amp; Cleanup</option>
+                    <option value="Automatic Scheduled Reports">Automatic Scheduled Reports</option>
+                    <option value="Grounded FAQ Chatbots">Grounded FAQ Chatbots</option>
+                    <option value="Inbound Voice Receptionists">Inbound Voice Receptionists</option>
+                    <option value="Workflow Fixes & Rescues">Workflow Fixes &amp; Rescues</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="inq-scope" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">Preferred Starting Point</label>
+                  <select id="inq-scope" name="scope" class="studio-input w-full rounded-xl px-4 py-3">
+                    <option value="Small Paid Test">Small Paid Test</option>
+                    <option value="Single Workflow Build">Single Workflow Build</option>
+                    <option value="Multi-System Pipeline">Multi-System Pipeline</option>
+                    <option value="Workflow Rescue / Audit">Workflow Rescue / Audit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-message" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">What’s leaking time or leads today?</label>
+                <textarea id="inq-message" name="message" rows="4" required placeholder="Tell us about your current tools, volume, and what a great outcome looks like..." class="studio-input w-full rounded-xl px-4 py-3 resize-y"></textarea>
+              </div>
+
+              <!-- Status Banner -->
+              <div id="inquiry-feedback" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-glacial-muted">
+                  Fixed-price quote · Usually responds within 24 hours.
+                </p>
+                <button id="inquiry-submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold btn-starlight disabled:opacity-60">
+                  <span id="inquiry-submit-label">Send Project Inquiry</span>
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 2: SEND EMAIL (mailto: + One-Click Copy) -->
+          <div id="panel-email" role="tabpanel" aria-labelledby="tab-email-btn" class="hidden p-6 sm:p-10 space-y-6">
+            <div class="p-5 sm:p-6 rounded-2xl border border-glacial-200/12 bg-void-850/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-medium uppercase tracking-[0.14em] text-glacial-muted">Direct Studio Inbox</p>
+                <p class="text-xl sm:text-2xl font-medium text-glacial-50 mt-1 tracking-tight">forethinq@gmail.com</p>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border border-glacial-200/15 bg-glacial-200/[0.04] text-glacial-100 hover:border-glacial-200/35 hover:bg-glacial-200/[0.1] transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="1.7"/></svg>
+                  <span id="copy-email-label">Copy Email</span>
+                </button>
+                <a id="direct-mailto-btn" href="mailto:forethinq@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20FORETHINQ" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold btn-starlight">
+                  <span>Open Mail App</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Quick Mailto Composer -->
+            <div class="space-y-4">
+              <p class="text-xs font-medium uppercase tracking-[0.14em] text-glacial-muted">Quick Topic Pre-Fill</p>
+              <div id="email-topic-chips" class="flex flex-wrap gap-2">
+                <button type="button" data-topic="Lead-Flow Automation" class="topic-chip px-3.5 py-2 rounded-full text-xs font-medium border border-glacial-200/35 bg-glacial-200/15 text-glacial-50 transition-colors">Lead-Flow Automation</button>
+                <button type="button" data-topic="WhatsApp AI Assistant" class="topic-chip px-3.5 py-2 rounded-full text-xs font-medium border border-glacial-200/10 bg-glacial-200/[0.03] text-glacial-muted hover:text-glacial-50 transition-colors">WhatsApp AI Assistant</button>
+                <button type="button" data-topic="Workflow Rescue" class="topic-chip px-3.5 py-2 rounded-full text-xs font-medium border border-glacial-200/10 bg-glacial-200/[0.03] text-glacial-muted hover:text-glacial-50 transition-colors">Workflow Rescue</button>
+                <button type="button" data-topic="Small Paid Test" class="topic-chip px-3.5 py-2 rounded-full text-xs font-medium border border-glacial-200/10 bg-glacial-200/[0.03] text-glacial-muted hover:text-glacial-50 transition-colors">Small Paid Test</button>
+              </div>
+              <div>
+                <label for="mailto-note" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">Optional note to include in your email</label>
+                <textarea id="mailto-note" rows="3" placeholder="Briefly describe your workflow or goal..." class="studio-input w-full rounded-xl px-4 py-3"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-glacial-muted">
+                  <a href="https://github.com/ForeThinq" target="_blank" rel="noopener noreferrer" class="hover:text-glacial-100 transition-colors">GitHub (@ForeThinq) ↗</a>
+                  <a href="https://www.reddit.com/user/forethinq" target="_blank" rel="noopener noreferrer" class="hover:text-glacial-100 transition-colors">Reddit (u/forethinq) ↗</a>
+                  <span class="text-glacial-dim">n8n Community (@forethinq)</span>
+                </div>
+                <a id="composed-mailto-btn" href="mailto:forethinq@gmail.com?subject=Lead-Flow%20Automation%20%E2%80%94%20FORETHINQ" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold btn-starlight">
+                  <span>Launch Pre-Filled Email</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MINIMALIST STUDIO FOOTER WITH SIGNATURE WORDMARK
+       ========================================================= -->
+  <footer class="site-footer border-t border-glacial-200/10 bg-void-950 pt-14 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <svg viewBox="0 0 64 64" class="w-7 h-7 q-logo-glow" fill="none" aria-hidden="true">
+          <path d="M 48.2 42.6 A 21 21 0 1 0 38.8 50.8" stroke="#DCEBFF" stroke-width="5.2"/>
+          <path d="M 33.5 34.5 L 38.2 35.8 L 53.5 51.1 L 49.4 55.2 L 33.5 34.5 Z" fill="#DCEBFF"/>
+          <circle cx="52.2" cy="53.6" r="2.2" fill="#FFFFFF"/>
+        </svg>
+        <svg viewBox="0 0 318 34" class="h-3.5 w-auto wordmark-glow" fill="none" aria-label="FORETHINQ">
+          <g stroke="#EEF5FF" stroke-width="2.1" stroke-linecap="square">
+            <path d="M4 28V6H19M4 17H17"/>
+            <circle cx="43" cy="17" r="11"/>
+            <path d="M72 28V6H82C86.5 6 89.5 8.5 89.5 12.2C89.5 15.9 86.5 18.4 82 18.4H72M79.5 18.4L91 31"/>
+            <path d="M108 6H123M108 17H122M108 28H123"/>
+            <path d="M140 6H160M150 6V28"/>
+            <path d="M177 6V28M196 6V28M177 17H196"/>
+            <path d="M214 6V28"/>
+            <path d="M233 28V6L253 28V6"/>
+            <path d="M294.5 22.8 A 11.5 11.5 0 1 0 288.2 27.9"/>
+            <path d="M287 19.5L302 32"/>
+          </g>
+        </svg>
+        <span class="text-xs text-glacial-dim ml-1">© 2026 ForeThinq Labs</span>
+      </div>
+
+      <div class="font-visitor flex flex-wrap items-center gap-6 text-[10.5px] text-glacial-muted">
+        <a href="#services" class="hover:text-glacial-50 transition-colors">Services</a>
+        <a href="#work" class="hover:text-glacial-50 transition-colors">Work</a>
+        <a href="#why-us" class="hover:text-glacial-50 transition-colors">Why Us</a>
+        <a href="https://github.com/ForeThinq" target="_blank" rel="noopener noreferrer" class="hover:text-glacial-100 transition-colors">GitHub</a>
+        <a href="mailto:forethinq@gmail.com" class="hover:text-glacial-100 transition-colors">forethinq@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CASE-STUDY MODAL PREVIEW
+       ========================================================= -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="case-modal-backdrop" class="absolute inset-0 bg-black/85 backdrop-blur-md"></div>
+    <div class="relative z-10 w-full max-w-3xl max-h-[88svh] overflow-y-auto rounded-3xl border border-glacial-200/15 bg-void-900 shadow-2xl">
+      <!-- Top Visual Banner (Project-Specific Architectural Stage) -->
+      <div class="relative min-h-[230px] sm:min-h-[260px] overflow-hidden bg-void-850 border-b border-glacial-200/10 flex flex-col justify-between p-6 sm:p-8">
+        <div class="absolute inset-0 architectural-grid opacity-60 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-glacial-300/[0.08] via-transparent to-void-950/90 pointer-events-none" aria-hidden="true"></div>
+        <button id="case-modal-close" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-void-950/85 border border-glacial-200/20 text-glacial-50 hover:border-glacial-200/45 flex items-center justify-center transition-colors" aria-label="Close case study">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <div class="relative z-10 pr-12">
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] bg-glacial-200/15 border border-glacial-200/30 text-glacial-100 mb-2.5"></span>
+          <h3 id="modal-title" class="font-visitor text-lg sm:text-xl text-glacial-50 leading-snug"></h3>
+        </div>
+        <div id="modal-visual" class="relative z-10 mt-5"></div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <p id="modal-summary" class="text-sm sm:text-base text-glacial-muted leading-relaxed"></p>
+
+        <!-- Workflow Architecture Flow -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.16em] text-glacial-300 mb-3">System Flow</h4>
+          <div id="modal-flow" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Built-In Safeguards & Stack -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl border border-glacial-200/10 bg-void-850/90">
+            <h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-glacial-200 mb-2">Reliability Safeguards</h4>
+            <p id="modal-safeguard" class="text-xs sm:text-sm text-glacial-muted leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl border border-glacial-200/10 bg-void-850/90">
+            <h4 class="text-xs font-semibold uppercase tracking-[0.14em] text-glacial-muted mb-2.5">Core Stack</h4>
+            <div id="modal-stack" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="pt-4 border-t border-glacial-200/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium border border-glacial-200/15 bg-glacial-200/[0.04] text-glacial-100 hover:border-glacial-200/35 transition-colors">
+              <span>Inspect on GitHub</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium border border-glacial-300/35 bg-glacial-300/10 text-glacial-100 hover:bg-glacial-300/20 transition-colors">
+              <span>Open Live Directory ↗</span>
+            </a>
+          </div>
+          <button id="modal-inquire-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold btn-starlight">
+            <span>Build Something Similar →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-void-800 border border-glacial-200/30 text-xs font-medium text-glacial-50 shadow-xl" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       APPLICATION DATA & INTERACTIVITY
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Replace with your deployed Google Apps Script Web App URL when deploying to GitHub Pages
+      const APPS_SCRIPT_WEBHOOK_URL = 'REPLACE_WITH_YOUR_APPS_SCRIPT_WEBHOOK_URL';
+
+      // Grounded Services from https://github.com/ForeThinq (client-friendly, zero internal tool leakage)
+      const SERVICES = [
+        {
+          id: 'lead-flow',
+          num: '01',
+          tag: 'Revenue',
+          title: 'Lead-Flow Automation',
+          description: 'Capture leads from forms, inboxes, and ads; remove duplicates, score buyer intent with AI, sync straight to your CRM, and trigger instant alerts and follow-ups.',
+          outcome: 'Zero missed inquiries'
+        },
+        {
+          id: 'email-triage',
+          num: '02',
+          tag: 'Inbox Ops',
+          title: 'Email Triage & Draft Replies',
+          description: 'Automatically sort incoming mail by urgency, apply clean labels, log key threads, and prepare review-ready reply drafts—never sending without your approval.',
+          outcome: 'Human-in-the-loop speed'
+        },
+        {
+          id: 'whatsapp-ai',
+          num: '03',
+          tag: 'Conversational AI',
+          title: 'WhatsApp AI Assistants',
+          description: 'Answer customer inquiries strictly from your prices and policies, qualify prospects, book appointments, log every conversation, and hand off smoothly to your team.',
+          outcome: '24/7 policy-safe bookings'
+        },
+        {
+          id: 'invoice-reading',
+          num: '04',
+          tag: 'Documents',
+          title: 'Invoice & Document Reading',
+          description: 'Turn unstructured invoices, forms, and attachments into clean, validated, duplicate-free records—with ambiguous items flagged automatically for review.',
+          outcome: 'Clean structured records'
+        },
+        {
+          id: 'data-cleanup',
+          num: '05',
+          tag: 'Data Ops',
+          title: 'AI Data Extraction & Cleanup',
+          description: 'Transform messy CSV exports, prospect lists, and public listings into deduplicated, validated, and enriched datasets ready for outreach or reporting.',
+          outcome: 'Reliable, enriched lists'
+        },
+        {
+          id: 'auto-reports',
+          num: '06',
+          tag: 'Reporting',
+          title: 'Automatic Scheduled Reports',
+          description: 'Deliver morning executive summaries of sales, ad spend, and lead metrics—every figure computed in deterministic code, with AI writing only the clear narrative.',
+          outcome: 'Verified 07:00 briefings'
+        },
+        {
+          id: 'faq-chatbots',
+          num: '07',
+          tag: 'Support',
+          title: 'Grounded FAQ Chatbots',
+          description: 'Answer repetitive customer questions strictly from your approved FAQs and documents, citing the source on every reply and escalating edge cases to a human.',
+          outcome: 'Zero hallucinated policies'
+        },
+        {
+          id: 'voice-receptionist',
+          num: '08',
+          tag: 'Voice AI',
+          title: 'Inbound Voice Receptionists',
+          description: 'Answer inbound phone calls around the clock, capture caller details, book directly against your live calendar, and email you a concise call summary.',
+          outcome: 'Inbound-only call coverage'
+        },
+        {
+          id: 'workflow-rescues',
+          num: '09',
+          tag: 'Reliability',
+          title: 'Workflow Fixes & Rescues',
+          description: 'Diagnose fragile n8n or Make automations, rebuild brittle steps cleanly, and wire up dedicated monitoring so you know immediately if anything fails.',
+          outcome: 'Hardened with error alerts'
+        }
+      ];
+
+      // Grounded Projects from https://github.com/ForeThinq (using new glacial-blue studio visuals)
+      const PROJECTS = [
+        {
+          id: 'lead-triage',
+          repoName: 'demo-lead-triage-n8n',
+          title: 'Inbound Lead Triage & Instant Scoring',
+          category: 'Leads & Sales',
+          filterKey: 'leads',
+          featured: true,
+          serviceMatch: 'Lead-Flow Automation',
+          tagline: 'Deduplicates incoming web leads, scores buyer intent (Hot / Warm / Cold), logs to CRM, and fires instant team alerts.',
+          summary: 'Built for service businesses that lose high-intent prospects to slow manual inbox checks. Every form submission is normalized and deduplicated before AI classifies urgency and fit, syncing structured lead records and triggering instant notifications—backed by a dedicated error-alert workflow.',
+          flow: ['Web Form Intake', 'Deduplicate Lead', 'AI Intent Score', 'CRM Sync', 'Instant Alert'],
+          safeguard: 'Dedicated error-handling workflow alerts the owner immediately if any API or webhook step fails, preventing silent lead loss.',
+          stack: ['n8n', 'Gemini AI', 'CRM Sync', 'Email Alerts'],
+          repoUrl: 'https://github.com/ForeThinq/demo-lead-triage-n8n'
+        },
+        {
+          id: 'whatsapp-assistant',
+          repoName: 'demo-whatsapp-assistant-n8n',
+          title: 'Grounded WhatsApp Booking Assistant',
+          category: 'AI Assistants',
+          filterKey: 'assistants',
+          featured: true,
+          serviceMatch: 'WhatsApp AI Assistants',
+          tagline: 'Answers service and pricing questions strictly from your rate card, books appointments, and hands off edge cases to staff.',
+          summary: 'A production-ready WhatsApp assistant engineered for appointment-based businesses. A strict validation layer checks every AI response against the business’s real price list and policies—blocking invented prices or services—while booking slots, logging every chat, and escalating to the owner when needed.',
+          flow: ['WhatsApp Message', 'Rate-Card Grounding', 'Price Validator', 'Slot Booking', 'Human Handoff'],
+          safeguard: 'Built-in deterministic validator blocks invented services or prices before a reply ever reaches the customer.',
+          stack: ['n8n', 'WhatsApp Cloud API', 'Gemini AI', 'Python'],
+          repoUrl: 'https://github.com/ForeThinq/demo-whatsapp-assistant-n8n'
+        },
+        {
+          id: 'auto-reports',
+          repoName: 'demo-auto-reports-n8n',
+          title: 'Automated 07:00 Executive Briefings',
+          category: 'Data & Reports',
+          filterKey: 'data',
+          featured: true,
+          serviceMatch: 'Automatic Scheduled Reports',
+          tagline: 'Computes daily sales figures in deterministic code, checks every cited number, and emails a morning summary with reorder alerts.',
+          summary: 'Eliminates manual morning spreadsheet crunching without trusting AI to do math. Every revenue total, trend, and low-stock reorder threshold is computed in code first; AI writes only the concise executive narrative, and a verification step confirms every cited figure matches the source data.',
+          flow: ['07:00 Schedule', 'Code Calculations', 'AI Narrative Brief', 'Figure Verification', 'Executive Email'],
+          safeguard: 'All numbers are calculated in code and cross-checked after narrative generation—zero AI math errors.',
+          stack: ['n8n', 'Python', 'JavaScript', 'AI Narrative'],
+          repoUrl: 'https://github.com/ForeThinq/demo-auto-reports-n8n'
+        },
+        {
+          id: 'voice-receptionist',
+          repoName: 'demo-voice-receptionist-n8n',
+          title: '24/7 Inbound AI Voice Receptionist',
+          category: 'Voice & Ops',
+          filterKey: 'ops',
+          featured: true,
+          serviceMatch: 'Inbound Voice Receptionists',
+          tagline: 'Answers inbound calls, books against a live single-crew calendar, captures messages, and emails the owner after every call.',
+          summary: 'Designed for field-service and local businesses that miss calls while on the job. Connects Vapi voice handling to an n8n backend that checks real calendar availability, books appointments without double-booking, takes structured messages, and emails a clear call summary immediately.',
+          flow: ['Inbound Call', 'Live Calendar Check', 'Appointment Booking', 'Message Capture', 'Owner Summary'],
+          safeguard: 'Strictly inbound-only with live single-crew calendar conflict checks so appointments never double-book.',
+          stack: ['Vapi', 'n8n', 'Python', 'Calendar API'],
+          repoUrl: 'https://github.com/ForeThinq/demo-voice-receptionist-n8n'
+        },
+        {
+          id: 'email-triage',
+          repoName: 'demo-email-triage-n8n',
+          title: 'AI Inbox Triage & Approval-Only Drafts',
+          category: 'AI Assistants',
+          filterKey: 'assistants',
+          featured: false,
+          serviceMatch: 'Email Triage & Draft Replies',
+          tagline: 'Classifies inbox messages into Urgent, Needs Reply, FYI, or Promo, applies labels, and prepares review-ready reply drafts.',
+          summary: 'Built for founders and operators drowning in mixed client and vendor mail. Incoming messages are classified, labeled, and logged automatically, with tailored reply drafts queued in your inbox so you stay in full control of every outbound word.',
+          flow: ['Incoming Email', 'AI Classification', 'Auto-Label & Log', 'Draft Reply', 'Human Approval'],
+          safeguard: 'Replies are strictly saved as drafts for human review—never sent automatically.',
+          stack: ['n8n', 'Gmail API', 'Gemini AI', 'Node.js'],
+          repoUrl: 'https://github.com/ForeThinq/demo-email-triage-n8n'
+        },
+        {
+          id: 'marketing-attribution',
+          repoName: 'demo-marketing-attribution-n8n',
+          title: 'Multi-Platform Ad Attribution & Round-Robin',
+          category: 'Leads & Sales',
+          filterKey: 'leads',
+          featured: false,
+          serviceMatch: 'Lead-Flow Automation',
+          tagline: 'Unifies ad spend, clicks, and cost-per-lead across 3 platforms with code-verified math and weighted rep lead routing.',
+          summary: 'Combines daily multi-channel ad performance reporting with smart lead distribution. Ad metrics from three platforms are computed in code with AI writing only the summary, while incoming leads are deduplicated by phone and email and routed via weighted round-robin to sales reps.',
+          flow: ['3 Ad Platforms', 'Code CPL Math', 'Phone/Email Dedupe', 'Weighted Round-Robin', 'Daily Report'],
+          safeguard: 'Separates deterministic financial calculations from AI commentary and prevents duplicate lead assignments.',
+          stack: ['n8n', 'Python', 'JavaScript', 'AI Narrative'],
+          repoUrl: 'https://github.com/ForeThinq/demo-marketing-attribution-n8n'
+        },
+        {
+          id: 'invoice-extraction',
+          repoName: 'demo-ai-data-extraction',
+          title: 'Automated Invoice Extraction Pipeline',
+          category: 'Data & Reports',
+          filterKey: 'data',
+          featured: false,
+          serviceMatch: 'Invoice & Document Reading',
+          tagline: 'Single-file Python pipeline extracting invoice numbers, dates, vendors, customers, and totals into clean, deduped exports.',
+          summary: 'Processes messy invoice text files into one clean, deduplicated structured CSV while automatically isolating incomplete or anomalous documents into a dedicated needs-review queue for fast human verification.',
+          flow: ['Messy Invoices', 'Gemini Extraction', 'Field Validation', 'Deduplication', 'Clean Export + Review Queue'],
+          safeguard: 'Uncertain or incomplete extractions are routed to a separate review file rather than polluting clean accounting records.',
+          stack: ['Python', 'Gemini AI', 'CSV Validation'],
+          repoUrl: 'https://github.com/ForeThinq/demo-ai-data-extraction'
+        },
+        {
+          id: 'faq-chatbot',
+          repoName: 'demo-faq-chatbot-n8n',
+          title: 'Source-Cited Grounded FAQ Assistant',
+          category: 'AI Assistants',
+          filterKey: 'assistants',
+          featured: false,
+          serviceMatch: 'Grounded FAQ Chatbots',
+          tagline: 'Answers customer questions strictly from your approved FAQ library, citing the exact source and escalating uncovered topics.',
+          summary: 'Eliminates generic AI guesswork in customer support. Every response is grounded solely in your maintained FAQ records, explicitly names the source entry used, and hands off seamlessly to a team member whenever a question falls outside documented policy.',
+          flow: ['Customer Query', 'FAQ Knowledge Match', 'Source Citation', 'Policy Check', 'Human Escalation'],
+          safeguard: 'Strict source-citation rule guarantees answers come only from approved documentation, with automatic human handoff.',
+          stack: ['n8n', 'Python', 'JavaScript', 'AI Grounding'],
+          repoUrl: 'https://github.com/ForeThinq/demo-faq-chatbot-n8n'
+        },
+        {
+          id: 'booking-reminders',
+          repoName: 'demo-booking-reminders-n8n',
+          title: 'Booking Lifecycle & Review Automation',
+          category: 'Voice & Ops',
+          filterKey: 'ops',
+          featured: false,
+          serviceMatch: 'Workflow Fixes & Rescues',
+          tagline: 'Automates booking confirmations, reminders, review requests, and draft review replies while catching slot conflicts.',
+          summary: 'Handles the full post-booking customer journey from initial confirmation through post-visit review follow-up. Automatically detects slot conflicts and duplicate bookings, logs every outcome, and drafts thoughtful replies to customer reviews for approval.',
+          flow: ['Booking Event', 'Conflict & Dedupe Check', 'Confirmation & Reminder', 'Review Request', 'Draft Reply'],
+          safeguard: 'Proactively flags double-bookings and duplicate records while logging every lifecycle touchpoint.',
+          stack: ['n8n', 'Python', 'JavaScript'],
+          repoUrl: 'https://github.com/ForeThinq/demo-booking-reminders-n8n'
+        },
+        {
+          id: 'scraping-cleanup',
+          repoName: 'demo-scraping-cleanup-n8n',
+          title: 'Deterministic Feed Cleanup & Enrichment',
+          category: 'Data & Reports',
+          filterKey: 'data',
+          featured: false,
+          serviceMatch: 'AI Data Extraction & Cleanup',
+          tagline: 'Zero-AI code-only pipeline that validates, deduplicates by URL, enriches, and appends public listings feeds.',
+          summary: 'Proves that not every workflow needs an LLM. Uses fast, deterministic code to ingest public listings feeds, validate required fields, deduplicate strictly by URL, enrich metadata, and append clean records at zero token cost.',
+          flow: ['Public Feed', 'Schema Validation', 'URL Deduplication', 'Code Enrichment', 'Clean Record Sync'],
+          safeguard: '100% deterministic code-only execution—predictable, fast, and immune to AI formatting drift.',
+          stack: ['n8n', 'Python', 'Data Validation'],
+          repoUrl: 'https://github.com/ForeThinq/demo-scraping-cleanup-n8n'
+        },
+        {
+          id: 'skills-catalog',
+          repoName: 'Skills-Catalog',
+          title: 'Agent Skills Catalog (60 Curated Skills)',
+          category: 'Voice & Ops',
+          filterKey: 'ops',
+          featured: false,
+          serviceMatch: 'Workflow Fixes & Rescues',
+          tagline: 'Open interactive directory cataloging 60 high-utility agent skills—what each does, who built it, and where to get it.',
+          summary: 'A publicly hosted reference resource curated by ForeThinq Labs to help builders and teams discover vetted agent capabilities quickly—organized with clear descriptions, creator credits, and direct links.',
+          flow: ['Curated Research', '60 Vetted Skills', 'Searchable Directory', 'Live Web Catalog'],
+          safeguard: 'Static, zero-dependency web directory hosted live for instant community access.',
+          stack: ['HTML', 'UI Architecture', 'Open Resource'],
+          repoUrl: 'https://github.com/ForeThinq/Skills-Catalog',
+          liveUrl: 'https://forethinq.github.io/Skills-Catalog/'
+        }
+      ];
+
+      const FILTERS = [
+        { key: 'featured', label: 'Featured' },
+        { key: 'all', label: 'All Work' },
+        { key: 'leads', label: 'Leads & Sales' },
+        { key: 'assistants', label: 'AI Assistants' },
+        { key: 'data', label: 'Data & Reports' },
+        { key: 'ops', label: 'Voice & Ops' }
+      ];
+
+      let activeFilter = 'featured';
+      let activeTopic = 'Lead-Flow Automation';
+      let currentModalProject = null;
+
+      // ---------- Toast Helper ----------
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      // ---------- Studio-Grade Kinetic SVG Scenes for All 9 Services (Animated Beams, Scanner, Radar, Equalizer, Auto-Sort) ----------
+      function renderServiceBg(id) {
+        const map = {
+          'lead-flow': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Source Intake Nodes (Form, Inbox, Ads) -->
+              <rect x="16" y="14" width="46" height="18" rx="5" fill="#0B1220" stroke="#8AB8F4" stroke-opacity="0.45"/>
+              <text x="39" y="26" text-anchor="middle" fill="#DCEBFF" font-size="8" font-family="monospace">FORM</text>
+              <rect x="16" y="47" width="46" height="18" rx="5" fill="#0B1220" stroke="#8AB8F4" stroke-opacity="0.45"/>
+              <text x="39" y="59" text-anchor="middle" fill="#DCEBFF" font-size="8" font-family="monospace">INBOX</text>
+              <rect x="16" y="80" width="46" height="18" rx="5" fill="#0B1220" stroke="#8AB8F4" stroke-opacity="0.45"/>
+              <text x="39" y="92" text-anchor="middle" fill="#DCEBFF" font-size="8" font-family="monospace">ADS</text>
+
+              <!-- Curved Animated Beam Paths -->
+              <path id="lf-p1" d="M62 23 C 108 23, 114 56, 152 56" stroke="#8AB8F4" stroke-opacity="0.28" stroke-width="1.3"/>
+              <path id="lf-p2" d="M62 56 L 152 56" stroke="#DCEBFF" stroke-opacity="0.32" stroke-width="1.4"/>
+              <path id="lf-p3" d="M62 89 C 108 89, 114 56, 152 56" stroke="#609AEF" stroke-opacity="0.28" stroke-width="1.3"/>
+              <path id="lf-out" d="M192 56 L 254 56" stroke="#DCEBFF" stroke-opacity="0.42" stroke-width="1.6"/>
+
+              <!-- Traveling Glowing Light Orbs (Magic UI Animated Beam style) -->
+              <circle r="3.2" fill="#FFFFFF"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#lf-p1"/></animateMotion></circle>
+              <circle r="3.5" fill="#9AC8FF"><animateMotion dur="1.9s" begin="0.4s" repeatCount="indefinite"><mpath href="#lf-p2"/></animateMotion></circle>
+              <circle r="3.2" fill="#609AEF"><animateMotion dur="2.4s" begin="0.9s" repeatCount="indefinite"><mpath href="#lf-p3"/></animateMotion></circle>
+              <circle r="3.8" fill="#FFFFFF"><animateMotion dur="1.5s" begin="0.2s" repeatCount="indefinite"><mpath href="#lf-out"/></animateMotion></circle>
+
+              <!-- AI Dedupe & Score Core -->
+              <polygon class="anim-pulse" points="172,36 194,56 172,76 150,56" fill="rgba(138,184,244,0.16)" stroke="#DCEBFF" stroke-width="1.4"/>
+              <text x="172" y="59" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="600" font-family="monospace">AI</text>
+
+              <!-- CRM & Alert Target -->
+              <rect x="254" y="38" width="50" height="36" rx="8" fill="rgba(96,154,239,0.16)" stroke="#DCEBFF" stroke-opacity="0.6"/>
+              <text x="279" y="54" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="600" font-family="monospace">CRM</text>
+              <text x="279" y="65" text-anchor="middle" fill="#8AB8F4" font-size="7" font-family="monospace">HOT ✓</text>
+            </svg>`,
+
+          'email-triage': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Intelligent Auto-Sorting Inbox Lanes -->
+              <g class="anim-slide" style="animation-delay:0s">
+                <rect x="22" y="14" width="276" height="24" rx="6" fill="rgba(96,154,239,0.12)" stroke="#8AB8F4" stroke-opacity="0.5"/>
+                <circle cx="35" cy="26" r="3" fill="#FFFFFF"/>
+                <line x1="46" y1="26" x2="156" y2="26" stroke="#DCEBFF" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="214" y="19" width="74" height="14" rx="7" fill="rgba(138,184,244,0.24)" stroke="#DCEBFF" stroke-opacity="0.45"/>
+                <text x="251" y="29" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-family="monospace">URGENT·DRAFT</text>
+              </g>
+              <g class="anim-slide" style="animation-delay:0.85s">
+                <rect x="30" y="45" width="268" height="24" rx="6" fill="rgba(12,18,31,0.85)" stroke="#DCEBFF" stroke-opacity="0.22"/>
+                <circle cx="43" cy="57" r="3" fill="#8AB8F4"/>
+                <line x1="54" y1="57" x2="174" y2="57" stroke="#8E9FB8" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round"/>
+                <rect x="226" y="50" width="62" height="14" rx="7" fill="rgba(184,212,250,0.12)"/>
+                <text x="257" y="60" text-anchor="middle" fill="#DCEBFF" font-size="7.5" font-family="monospace">NEEDS REPLY</text>
+              </g>
+              <g class="anim-slide" style="animation-delay:1.7s">
+                <rect x="22" y="76" width="276" height="24" rx="6" fill="rgba(12,18,31,0.72)" stroke="#8AB8F4" stroke-opacity="0.16"/>
+                <circle cx="35" cy="88" r="3" fill="#5E708A"/>
+                <line x1="46" y1="88" x2="140" y2="88" stroke="#5E708A" stroke-width="1.3" stroke-linecap="round"/>
+                <rect x="236" y="81" width="52" height="14" rx="7" fill="rgba(142,159,184,0.12)"/>
+                <text x="262" y="91" text-anchor="middle" fill="#8E9FB8" font-size="7.5" font-family="monospace">FYI·LOG</text>
+              </g>
+            </svg>`,
+
+          'whatsapp-ai': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Incoming Client Bubble -->
+              <g class="anim-float">
+                <rect x="18" y="14" width="166" height="28" rx="10" fill="#0C1220" stroke="#8AB8F4" stroke-opacity="0.4"/>
+                <line x1="30" y1="28" x2="124" y2="28" stroke="#DCEBFF" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+                <text x="152" y="31" text-anchor="middle" fill="#8AB8F4" font-size="7.5" font-family="monospace">PRICE?</text>
+              </g>
+              <!-- Verified AI Reply Bubble with Live Typing Dots -->
+              <g class="anim-float" style="animation-delay:0.9s">
+                <rect x="108" y="52" width="194" height="32" rx="10" fill="rgba(96,154,239,0.16)" stroke="#DCEBFF" stroke-opacity="0.55"/>
+                <path d="M122 68 L127 73 L137 62" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="148" y="71" fill="#F2F7FF" font-size="8.5" font-family="monospace">RATE VERIFIED · BOOKED</text>
+              </g>
+              <!-- Typing Pulse Indicator -->
+              <circle class="anim-dot" style="animation-delay:0s" cx="28" cy="96" r="2.6" fill="#DCEBFF"/>
+              <circle class="anim-dot" style="animation-delay:0.25s" cx="38" cy="96" r="2.6" fill="#8AB8F4"/>
+              <circle class="anim-dot" style="animation-delay:0.5s" cx="48" cy="96" r="2.6" fill="#609AEF"/>
+              <circle class="anim-ripple" cx="286" cy="28" r="8" stroke="#8AB8F4" stroke-width="1.1"/>
+            </svg>`,
+
+          'invoice-reading': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Document Wireframe -->
+              <rect x="28" y="12" width="108" height="88" rx="8" fill="#0A101D" stroke="#8AB8F4" stroke-opacity="0.45"/>
+              <line x1="42" y1="30" x2="96" y2="30" stroke="#DCEBFF" stroke-opacity="0.65" stroke-width="1.8"/>
+              <line x1="42" y1="48" x2="120" y2="48" stroke="#8AB8F4" stroke-opacity="0.4" stroke-width="1.4"/>
+              <line x1="42" y1="64" x2="112" y2="64" stroke="#8AB8F4" stroke-opacity="0.4" stroke-width="1.4"/>
+              <line x1="42" y1="82" x2="92" y2="82" stroke="#DCEBFF" stroke-opacity="0.7" stroke-width="1.8"/>
+              <!-- Laser OCR Scanner Beam -->
+              <g class="anim-scan">
+                <line x1="20" y1="16" x2="144" y2="16" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="24" y="16" width="116" height="14" fill="rgba(138,184,244,0.22)"/>
+              </g>
+              <!-- Extraction Beam to Clean Structured Rows -->
+              <path id="inv-beam" d="M136 56 L 194 56" stroke="#8AB8F4" stroke-opacity="0.4" stroke-width="1.4"/>
+              <circle r="3.4" fill="#FFFFFF"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#inv-beam"/></animateMotion></circle>
+              <rect x="194" y="20" width="104" height="20" rx="5" fill="rgba(138,184,244,0.12)" stroke="#DCEBFF" stroke-opacity="0.35"/>
+              <text x="246" y="33" text-anchor="middle" fill="#DCEBFF" font-size="8" font-family="monospace">INV · VENDOR ✓</text>
+              <rect x="194" y="46" width="104" height="20" rx="5" fill="rgba(138,184,244,0.12)" stroke="#DCEBFF" stroke-opacity="0.35"/>
+              <text x="246" y="59" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="monospace">TOTAL VALID ✓</text>
+              <rect x="194" y="72" width="104" height="20" rx="5" fill="rgba(12,18,31,0.85)" stroke="#8AB8F4" stroke-opacity="0.25"/>
+              <text x="246" y="85" text-anchor="middle" fill="#8AB8F4" font-size="8" font-family="monospace">DEDUPED ROW</text>
+            </svg>`,
+
+          'data-cleanup': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Scattered Raw Dots -> Filter Gate -> Structured Clean Rows -->
+              <circle class="anim-pulse" cx="30" cy="24" r="3" fill="#5E708A"/>
+              <circle class="anim-pulse" style="animation-delay:0.4s" cx="56" cy="40" r="2.5" fill="#8AB8F4"/>
+              <circle class="anim-pulse" style="animation-delay:0.8s" cx="26" cy="70" r="3" fill="#5E708A"/>
+              <circle class="anim-pulse" style="animation-delay:1.2s" cx="62" cy="84" r="2.5" fill="#DCEBFF"/>
+              <circle class="anim-pulse" style="animation-delay:0.6s" cx="44" cy="56" r="3" fill="#8AB8F4"/>
+
+              <path id="dc-b1" d="M64 36 C 98 36, 108 56, 140 56" stroke="#8AB8F4" stroke-opacity="0.35" stroke-width="1.3"/>
+              <path id="dc-b2" d="M64 78 C 98 78, 108 56, 140 56" stroke="#609AEF" stroke-opacity="0.35" stroke-width="1.3"/>
+              <circle r="3" fill="#FFFFFF"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#dc-b1"/></animateMotion></circle>
+              <circle r="3" fill="#8AB8F4"><animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite"><mpath href="#dc-b2"/></animateMotion></circle>
+
+              <rect x="134" y="20" width="8" height="72" rx="4" fill="rgba(138,184,244,0.28)" stroke="#DCEBFF" stroke-opacity="0.5"/>
+              <!-- Clean Aligned Output Rows -->
+              <g class="anim-slide">
+                <rect x="164" y="18" width="134" height="18" rx="5" fill="rgba(138,184,244,0.12)" stroke="#DCEBFF" stroke-opacity="0.38"/>
+                <text x="176" y="30" fill="#F2F7FF" font-size="8" font-family="monospace">CLEAN · ENRICHED ✓</text>
+              </g>
+              <g class="anim-slide" style="animation-delay:0.6s">
+                <rect x="164" y="46" width="134" height="18" rx="5" fill="rgba(138,184,244,0.1)" stroke="#8AB8F4" stroke-opacity="0.32"/>
+                <text x="176" y="58" fill="#DCEBFF" font-size="8" font-family="monospace">URL DEDUPED ✓</text>
+              </g>
+              <g class="anim-slide" style="animation-delay:1.2s">
+                <rect x="164" y="74" width="134" height="18" rx="5" fill="rgba(12,18,31,0.85)" stroke="#609AEF" stroke-opacity="0.3"/>
+                <text x="176" y="86" fill="#8AB8F4" font-size="8" font-family="monospace">SCHEMA VALID ✓</text>
+              </g>
+            </svg>`,
+
+          'auto-reports': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Live Telemetry Columns + Rising Trend Beam + 07:00 Badge -->
+              <rect x="18" y="14" width="72" height="20" rx="6" fill="rgba(96,154,239,0.16)" stroke="#DCEBFF" stroke-opacity="0.45"/>
+              <text x="54" y="27" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="monospace">07:00 BRIEF</text>
+
+              <rect class="anim-bar" style="animation-delay:0s" x="34" y="64" width="18" height="32" rx="4" fill="rgba(138,184,244,0.22)" stroke="#8AB8F4"/>
+              <rect class="anim-bar" style="animation-delay:0.3s" x="64" y="50" width="18" height="46" rx="4" fill="rgba(220,235,255,0.2)" stroke="#DCEBFF"/>
+              <rect class="anim-bar" style="animation-delay:0.6s" x="94" y="56" width="18" height="40" rx="4" fill="rgba(138,184,244,0.22)" stroke="#8AB8F4"/>
+              <rect class="anim-bar" style="animation-delay:0.9s" x="124" y="34" width="18" height="62" rx="4" fill="rgba(96,154,239,0.34)" stroke="#FFFFFF"/>
+              <rect class="anim-bar" style="animation-delay:1.2s" x="154" y="44" width="18" height="52" rx="4" fill="rgba(138,184,244,0.22)" stroke="#8AB8F4"/>
+
+              <path id="rep-trend" d="M26 76 C 68 62, 108 42, 186 28 L 288 28" stroke="#DCEBFF" stroke-opacity="0.45" stroke-width="1.4"/>
+              <circle r="3.4" fill="#FFFFFF"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#rep-trend"/></animateMotion></circle>
+
+              <rect x="200" y="48" width="100" height="44" rx="8" fill="#0B1220" stroke="#8AB8F4" stroke-opacity="0.4"/>
+              <text x="250" y="66" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="monospace">CODE MATH ✓</text>
+              <text x="250" y="80" text-anchor="middle" fill="#8AB8F4" font-size="7.5" font-family="monospace">AI SUMMARY</text>
+            </svg>`,
+
+          'faq-chatbots': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Central Query Node Shooting Citation Beams to Verified FAQ Docs -->
+              <circle class="anim-pulse" cx="62" cy="56" r="22" fill="rgba(138,184,244,0.14)" stroke="#DCEBFF" stroke-width="1.3"/>
+              <text x="62" y="59" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="600" font-family="monospace">QUERY</text>
+
+              <path id="fq-1" d="M84 50 C 130 46, 146 24, 202 24" stroke="#8AB8F4" stroke-opacity="0.35" stroke-width="1.3"/>
+              <path id="fq-2" d="M84 56 L 202 56" stroke="#DCEBFF" stroke-opacity="0.45" stroke-width="1.4"/>
+              <path id="fq-3" d="M84 62 C 130 66, 146 88, 202 88" stroke="#609AEF" stroke-opacity="0.35" stroke-width="1.3"/>
+
+              <circle r="3" fill="#8AB8F4"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#fq-1"/></animateMotion></circle>
+              <circle r="3.5" fill="#FFFFFF"><animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite"><mpath href="#fq-2"/></animateMotion></circle>
+              <circle r="3" fill="#609AEF"><animateMotion dur="2.3s" begin="0.7s" repeatCount="indefinite"><mpath href="#fq-3"/></animateMotion></circle>
+
+              <rect x="202" y="13" width="98" height="22" rx="6" fill="#0B1220" stroke="#8AB8F4" stroke-opacity="0.4"/>
+              <text x="251" y="27" text-anchor="middle" fill="#DCEBFF" font-size="7.5" font-family="monospace">POLICY #04 ✓</text>
+              <rect x="202" y="45" width="98" height="22" rx="6" fill="rgba(96,154,239,0.18)" stroke="#DCEBFF" stroke-opacity="0.6"/>
+              <text x="251" y="59" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-family="monospace">SOURCE CITED</text>
+              <rect x="202" y="77" width="98" height="22" rx="6" fill="#0B1220" stroke="#609AEF" stroke-opacity="0.35"/>
+              <text x="251" y="91" text-anchor="middle" fill="#8AB8F4" font-size="7.5" font-family="monospace">HUMAN HANDOFF</text>
+            </svg>`,
+
+          'voice-receptionist': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Concentric Sonar Ripples + Live Voice Equalizer + Calendar Slot -->
+              <circle class="anim-ripple" cx="74" cy="56" r="10" stroke="#8AB8F4" stroke-width="1.2"/>
+              <circle class="anim-ripple" style="animation-delay:1.6s" cx="74" cy="56" r="10" stroke="#DCEBFF" stroke-width="1.1"/>
+              <rect class="anim-bar" style="animation-delay:0s" x="52" y="46" width="4.5" height="20" rx="2.2" fill="#8AB8F4"/>
+              <rect class="anim-bar" style="animation-delay:0.2s" x="62" y="34" width="4.5" height="44" rx="2.2" fill="#DCEBFF"/>
+              <rect class="anim-bar" style="animation-delay:0.4s" x="72" y="26" width="4.5" height="60" rx="2.2" fill="#FFFFFF"/>
+              <rect class="anim-bar" style="animation-delay:0.6s" x="82" y="36" width="4.5" height="40" rx="2.2" fill="#DCEBFF"/>
+              <rect class="anim-bar" style="animation-delay:0.8s" x="92" y="44" width="4.5" height="24" rx="2.2" fill="#8AB8F4"/>
+
+              <path id="vc-beam" d="M108 56 L 176 56" stroke="#8AB8F4" stroke-opacity="0.4" stroke-width="1.4"/>
+              <circle r="3.4" fill="#FFFFFF"><animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#vc-beam"/></animateMotion></circle>
+
+              <rect x="176" y="22" width="124" height="68" rx="10" fill="#0B1220" stroke="#DCEBFF" stroke-opacity="0.4"/>
+              <text x="238" y="44" text-anchor="middle" fill="#8AB8F4" font-size="7.5" font-family="monospace">INBOUND · 24/7</text>
+              <rect x="190" y="54" width="96" height="22" rx="6" fill="rgba(96,154,239,0.2)" stroke="#DCEBFF" stroke-opacity="0.5"/>
+              <text x="238" y="68" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="monospace">SLOT BOOKED ✓</text>
+            </svg>`,
+
+          'workflow-rescues': `
+            <svg viewBox="0 0 320 112" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Live Heartbeat Circuit + Orbiting Monitoring Shield -->
+              <path id="wf-hb" d="M22 56 L 94 56 L 112 24 L 132 88 L 150 56 L 230 56" stroke="#8AB8F4" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle r="4" fill="#FFFFFF"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#wf-hb"/></animateMotion></circle>
+              <circle class="anim-pulse" cx="22" cy="56" r="5" fill="#8AB8F4"/>
+
+              <g class="anim-radar" style="transform-origin:262px 56px">
+                <circle cx="262" cy="56" r="28" stroke="#8AB8F4" stroke-opacity="0.45" stroke-dasharray="8 6" stroke-width="1.3"/>
+                <circle cx="262" cy="28" r="3.5" fill="#FFFFFF"/>
+              </g>
+              <circle cx="262" cy="56" r="16" fill="rgba(96,154,239,0.16)" stroke="#DCEBFF" stroke-opacity="0.6"/>
+              <text x="262" y="59" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="600" font-family="monospace">ALIVE</text>
+            </svg>`
+        };
+        return map[id] || '';
+      }
+
+      // ---------- Heading-Specific Animated Background Layer for All 11 Projects ----------
+      function renderProjectBg(id) {
+        const bgMap = {
+          'lead-triage': renderServiceBg('lead-flow'),
+          'whatsapp-assistant': renderServiceBg('whatsapp-ai'),
+          'auto-reports': renderServiceBg('auto-reports'),
+          'voice-receptionist': renderServiceBg('voice-receptionist'),
+          'email-triage': renderServiceBg('email-triage'),
+          'marketing-attribution': `
+            <svg viewBox="0 0 360 180" class="w-full h-full" fill="none" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <path id="ma-1" d="M24 34 C 110 34, 130 90, 180 90" stroke="#8AB8F4" stroke-opacity="0.35" stroke-width="1.4"/>
+              <path id="ma-2" d="M24 90 L 180 90" stroke="#DCEBFF" stroke-opacity="0.4" stroke-width="1.5"/>
+              <path id="ma-3" d="M24 146 C 110 146, 130 90, 180 90" stroke="#609AEF" stroke-opacity="0.35" stroke-width="1.4"/>
+              <path id="ma-o1" d="M180 90 C 236 90, 256 48, 336 48" stroke="#DCEBFF" stroke-opacity="0.38" stroke-width="1.4"/>
+              <path id="ma-o2" d="M180 90 C 236 90, 256 132, 336 132" stroke="#8AB8F4" stroke-opacity="0.38" stroke-width="1.4"/>
+              <circle r="3.4" fill="#FFFFFF"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#ma-1"/></animateMotion></circle>
+              <circle r="3.4" fill="#9AC8FF"><animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite"><mpath href="#ma-2"/></animateMotion></circle>
+              <circle r="3.4" fill="#609AEF"><animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#ma-3"/></animateMotion></circle>
+              <circle r="3.4" fill="#FFFFFF"><animateMotion dur="1.7s" begin="0.2s" repeatCount="indefinite"><mpath href="#ma-o1"/></animateMotion></circle>
+              <circle r="3.4" fill="#8AB8F4"><animateMotion dur="1.9s" begin="0.7s" repeatCount="indefinite"><mpath href="#ma-o2"/></animateMotion></circle>
+              <circle class="anim-pulse" cx="180" cy="90" r="14" stroke="#DCEBFF" stroke-width="1.4" fill="rgba(138,184,244,0.18)"/>
+            </svg>`,
+          'invoice-extraction': renderServiceBg('invoice-reading'),
+          'faq-chatbot': renderServiceBg('faq-chatbots'),
+          'booking-reminders': `
+            <svg viewBox="0 0 360 180" class="w-full h-full" fill="none" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <g class="anim-orbit" style="transform-origin:180px 90px">
+                <circle cx="180" cy="90" r="56" stroke="#8AB8F4" stroke-opacity="0.45" stroke-dasharray="10 8" stroke-width="1.4"/>
+                <circle cx="180" cy="34" r="5" fill="#FFFFFF"/>
+                <circle cx="236" cy="90" r="5" fill="#8AB8F4"/>
+                <circle cx="180" cy="146" r="5" fill="#609AEF"/>
+                <circle cx="124" cy="90" r="5" fill="#DCEBFF"/>
+              </g>
+              <circle class="anim-pulse" cx="180" cy="90" r="20" stroke="#DCEBFF" stroke-width="1.3" fill="rgba(138,184,244,0.12)"/>
+            </svg>`,
+          'scraping-cleanup': renderServiceBg('data-cleanup'),
+          'skills-catalog': `
+            <svg viewBox="0 0 360 180" class="w-full h-full" fill="none" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <g stroke="#8AB8F4" stroke-opacity="0.32" stroke-width="1.1">
+                <line x1="70" y1="45" x2="150" y2="85"/><line x1="150" y1="85" x2="235" y2="42"/>
+                <line x1="150" y1="85" x2="180" y2="140"/><line x1="180" y1="140" x2="285" y2="122"/>
+                <line x1="235" y1="42" x2="285" y2="122"/>
+              </g>
+              <circle class="anim-pulse" cx="70" cy="45" r="4.5" fill="#DCEBFF"/>
+              <circle class="anim-pulse" style="animation-delay:0.4s" cx="150" cy="85" r="6" fill="#FFFFFF"/>
+              <circle class="anim-pulse" style="animation-delay:0.8s" cx="235" cy="42" r="4.5" fill="#8AB8F4"/>
+              <circle class="anim-pulse" style="animation-delay:1.2s" cx="180" cy="140" r="5" fill="#609AEF"/>
+              <circle class="anim-pulse" style="animation-delay:1.6s" cx="285" cy="122" r="5.5" fill="#DCEBFF"/>
+            </svg>`
+        };
+        return bgMap[id] || '';
+      }
+
+      // ---------- Render 9 Architectural Service Posters ----------
+      function renderServices() {
+        const grid = document.getElementById('services-grid');
+        if (!grid) return;
+
+        grid.innerHTML = SERVICES.map((s) => `
+          <article class="service-poster reveal rounded-2xl p-6 flex flex-col justify-between min-h-[340px]">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-mono tracking-[0.2em] text-glacial-300">${s.num}</span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] border border-glacial-200/14 bg-glacial-200/[0.05] text-glacial-100">${s.tag}</span>
+              </div>
+              <!-- Dedicated Heading-Matched Live Kinetic Stage -->
+              <div class="service-stage-anim">${renderServiceBg(s.id)}</div>
+              <h3 class="font-visitor text-[15px] sm:text-base text-glacial-50 leading-snug">${s.title}</h3>
+              <p class="mt-2.5 text-sm text-glacial-muted leading-relaxed">${s.description}</p>
+            </div>
+
+            <div class="relative z-10 mt-6 pt-4 border-t border-glacial-200/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-glacial-100/80">${s.outcome}</span>
+              <button type="button" data-inquire-service="${s.title}" class="text-xs font-semibold text-glacial-200 hover:text-glacial-50 transition-colors inline-flex items-center gap-1">
+                <span>Inquire</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-inquire-service]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            jumpToInquiry(btn.getAttribute('data-inquire-service'));
+          });
+        });
+      }
+
+      // ---------- Render Project Filters & Edge-to-Edge 2x2 Showcase ----------
+      function getFilteredProjects(filterKey) {
+        if (filterKey === 'featured') return PROJECTS.filter((p) => p.featured);
+        if (filterKey === 'all') return PROJECTS;
+        return PROJECTS.filter((p) => p.filterKey === filterKey);
+      }
+
+      function renderFilters() {
+        const container = document.getElementById('project-filters');
+        if (!container) return;
+
+        container.innerHTML = FILTERS.map((f) => {
+          const count = getFilteredProjects(f.key).length;
+          const isActive = f.key === activeFilter;
+          const classes = isActive
+            ? 'bg-glacial-50 text-void-950 border-glacial-50 font-semibold shadow-sm'
+            : 'bg-glacial-200/[0.04] text-glacial-muted border-glacial-200/12 hover:text-glacial-50 hover:border-glacial-200/30 font-medium';
+          return `
+            <button type="button" role="tab" aria-selected="${isActive}" data-filter="${f.key}" class="px-4 py-2 rounded-full text-xs border transition-all inline-flex items-center gap-1.5 ${classes}">
+              <span>${f.label}</span>
+              <span class="opacity-60 text-[11px]">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.getAttribute('data-filter');
+            renderFilters();
+            renderProjects();
+          });
+        });
+      }
+
+      // ---------- Domain-Specific Architectural Visual Previews (1-to-1 per Project) ----------
+      function renderProjectVisual(id) {
+        const visuals = {
+          'lead-triage': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>INBOUND PIPELINE · DEDUPED</span>
+                <span class="text-sky-300">● ALERT ARMED</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="p-2.5 rounded-xl bg-void-950/80 border border-glacial-200/15">
+                  <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-glacial-50">Apex Dental</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-400/20 text-sky-200 border border-sky-300/30">HOT · 94</span></div>
+                  <p class="text-[10px] text-glacial-muted mt-1.5">CRM Synced · Alert Sent</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-void-950/70 border border-glacial-200/10">
+                  <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-glacial-50">Northstar Co</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-glacial-200/12 text-glacial-100">WARM · 68</span></div>
+                  <p class="text-[10px] text-glacial-muted mt-1.5">Follow-up Queued</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-void-950/60 border border-glacial-200/10">
+                  <div class="flex items-center justify-between"><span class="text-[11px] font-medium text-glacial-muted">Duplicate Entry</span><span class="px-1.5 py-0.5 rounded text-[10px] font-mono text-glacial-dim border border-glacial-200/10">SKIPPED</span></div>
+                  <p class="text-[10px] text-glacial-dim mt-1.5">Matched by Email</p>
+                </div>
+              </div>
+            </div>`,
+          'whatsapp-assistant': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>WHATSAPP CLOUD · SALON DESK</span>
+                <span class="text-sky-300">✓ RATE CARD VALIDATED</span>
+              </div>
+              <div class="space-y-2">
+                <div class="max-w-[82%] px-3 py-2 rounded-xl rounded-tl-sm bg-void-950/85 border border-glacial-200/10 text-xs text-glacial-muted">
+                  “How much for a keratin treatment, and is Friday 3 PM open?”
+                </div>
+                <div class="ml-auto max-w-[86%] px-3 py-2 rounded-xl rounded-tr-sm bg-glacial-300/15 border border-glacial-200/25 text-xs text-glacial-50">
+                  Keratin Treatment is verified on our rate card. Friday 3:00 PM is available—booked &amp; logged.
+                </div>
+              </div>
+            </div>`,
+          'auto-reports': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>DAILY BRIEF · 07:00 AM</span>
+                <span class="text-sky-300">✓ 100% CODE-VERIFIED MATH</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2.5 rounded-xl bg-void-950/80 border border-glacial-200/12">
+                  <p class="text-[10px] text-glacial-muted">Revenue</p>
+                  <p class="text-sm font-semibold text-glacial-50 mt-0.5">Code Sum</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-void-950/80 border border-glacial-200/12">
+                  <p class="text-[10px] text-glacial-muted">Narrative</p>
+                  <p class="text-sm font-semibold text-glacial-100 mt-0.5">AI Summary</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-void-950/80 border border-sky-300/25">
+                  <p class="text-[10px] text-sky-200">Low Stock</p>
+                  <p class="text-sm font-semibold text-glacial-50 mt-0.5">Reorder List</p>
+                </div>
+              </div>
+            </div>`,
+          'voice-receptionist': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>INBOUND VOICE · VAPI + N8N</span>
+                <span class="text-sky-300">● SINGLE-CREW CALENDAR</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-void-950/85 border border-glacial-200/12">
+                <div class="flex items-center gap-1 h-7" aria-hidden="true">
+                  <span class="w-1 h-3 rounded-full bg-glacial-300/50"></span>
+                  <span class="w-1 h-6 rounded-full bg-glacial-200"></span>
+                  <span class="w-1 h-4 rounded-full bg-glacial-300/75"></span>
+                  <span class="w-1 h-7 rounded-full bg-sky-300"></span>
+                  <span class="w-1 h-5 rounded-full bg-glacial-200"></span>
+                  <span class="w-1 h-3 rounded-full bg-glacial-300/50"></span>
+                </div>
+                <div class="text-right">
+                  <p class="text-xs font-medium text-glacial-50">Thu 10:30 AM · Slot Booked</p>
+                  <p class="text-[10px] text-glacial-muted mt-0.5">Call transcript &amp; summary emailed to owner</p>
+                </div>
+              </div>
+            </div>`,
+          'email-triage': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>INBOX CLASSIFIER</span>
+                <span class="text-sky-300">DRAFT ONLY · NEVER AUTO-SENT</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-400/20 border border-sky-300/30 text-sky-100">URGENT · Draft Ready</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-glacial-200/12 border border-glacial-200/20 text-glacial-100">NEEDS REPLY</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-void-950/75 border border-glacial-200/10 text-glacial-muted">FYI</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-void-950/60 border border-glacial-200/10 text-glacial-dim">PROMO</span>
+              </div>
+            </div>`,
+          'marketing-attribution': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>3 AD PLATFORMS → CPL ENGINE</span>
+                <span class="text-sky-300">ROUND-ROBIN ROUTING</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-xl bg-void-950/80 border border-glacial-200/12"><p class="text-[10px] text-glacial-muted">Channel A</p><p class="text-xs font-semibold text-glacial-50 mt-0.5">Spend / CPL</p></div>
+                <div class="p-2 rounded-xl bg-void-950/80 border border-glacial-200/12"><p class="text-[10px] text-glacial-muted">Channel B</p><p class="text-xs font-semibold text-glacial-50 mt-0.5">Dedupe Lead</p></div>
+                <div class="p-2 rounded-xl bg-void-950/80 border border-sky-300/25"><p class="text-[10px] text-sky-200">Sales Reps</p><p class="text-xs font-semibold text-glacial-50 mt-0.5">Weighted Split</p></div>
+              </div>
+            </div>`,
+          'invoice-extraction': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>EXTRACT.PY · PYTHON + GEMINI</span>
+                <span class="text-sky-300">CLEAN CSV + REVIEW FILE</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="p-2.5 rounded-xl bg-void-950/80 border border-glacial-200/10 font-mono text-glacial-muted">
+                  raw_invoice_09.txt<br/><span class="text-glacial-dim">unstructured vendor text</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-void-950/85 border border-sky-300/25 font-mono text-glacial-50">
+                  INV · Date · Vendor<br/><span class="text-sky-300">Validated &amp; Deduped ✓</span>
+                </div>
+              </div>
+            </div>`,
+          'faq-chatbot': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>GROUNDED FAQ ENGINE</span>
+                <span class="text-sky-300">✓ SOURCE CITED</span>
+              </div>
+              <div class="p-3 rounded-xl bg-void-950/80 border border-glacial-200/12 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs text-glacial-50">Answers strictly from your policy docs</p>
+                  <p class="text-[10px] text-glacial-muted mt-1">Uncovered questions route straight to a human</p>
+                </div>
+                <span class="flex-shrink-0 px-2 py-1 rounded-md text-[10px] font-mono bg-glacial-200/12 border border-glacial-200/20 text-glacial-100">FAQ #14</span>
+              </div>
+            </div>`,
+          'booking-reminders': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>BOOKING LIFECYCLE</span>
+                <span class="text-sky-300">CONFLICT CHECK ✓</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="px-2.5 py-1 rounded-lg bg-void-950/85 border border-glacial-200/15 text-glacial-50">Confirm</span>
+                <span class="text-glacial-300">→</span>
+                <span class="px-2.5 py-1 rounded-lg bg-void-950/85 border border-glacial-200/15 text-glacial-50">Remind</span>
+                <span class="text-glacial-300">→</span>
+                <span class="px-2.5 py-1 rounded-lg bg-void-950/85 border border-glacial-200/15 text-glacial-50">Review Ask</span>
+                <span class="text-glacial-300">→</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-300/25 text-sky-100">Draft Reply</span>
+              </div>
+            </div>`,
+          'scraping-cleanup': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>CODE-ONLY PIPELINE</span>
+                <span class="text-sky-300">ZERO AI TOKENS</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="px-2.5 py-1 rounded-lg bg-void-950/85 border border-glacial-200/12 text-glacial-muted">Public Feed</span>
+                <span class="text-glacial-300">→</span>
+                <span class="px-2.5 py-1 rounded-lg bg-void-950/85 border border-glacial-200/15 text-glacial-50">URL Dedupe</span>
+                <span class="text-glacial-300">→</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-300/25 text-sky-100">Enriched Sync</span>
+              </div>
+            </div>`,
+          'skills-catalog': `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-glacial-muted">
+                <span>OPEN DIRECTORY · LIVE WEB</span>
+                <span class="text-sky-300">60 CURATED SKILLS</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-[11px]">
+                <div class="p-2 rounded-xl bg-void-950/85 border border-glacial-200/12 text-glacial-50">What it does</div>
+                <div class="p-2 rounded-xl bg-void-950/85 border border-glacial-200/12 text-glacial-100">Creator</div>
+                <div class="p-2 rounded-xl bg-sky-400/15 border border-sky-300/25 text-sky-100">Direct Link ↗</div>
+              </div>
+            </div>`
+        };
+        return visuals[id] || '';
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        if (!grid) return;
+
+        const list = getFilteredProjects(activeFilter);
+        grid.innerHTML = list.map((p) => `
+          <article tabindex="0" role="button" data-project-id="${p.id}" aria-label="View case study: ${p.title}" class="project-tile group relative rounded-2xl border border-glacial-200/14 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(242,247,255,0.14)] hover:border-glacial-200/30 min-h-[380px] sm:min-h-[430px] flex flex-col justify-between p-6 sm:p-8 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-glacial-300">
+            <div class="card-bg-anim">${renderProjectBg(p.id)}</div>
+            <!-- Top Meta Row -->
+            <div class="relative z-10 flex items-center justify-between gap-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] bg-void-950/80 border border-glacial-200/20 text-glacial-100">
+                ${p.category}
+              </span>
+              <span class="text-[11px] font-mono text-glacial-dim hidden sm:inline">${p.repoName}</span>
+            </div>
+
+            <!-- Domain-Specific Architectural Visual Stage -->
+            <div class="project-visual-stage relative z-10 my-6 rounded-2xl p-4 sm:p-5">
+              ${renderProjectVisual(p.id)}
+            </div>
+
+            <!-- Bottom Editorial Caption + Direct GitHub & Case Study Actions -->
+            <div class="relative z-10">
+              <h3 class="font-visitor text-base sm:text-lg text-glacial-50 leading-snug group-hover:text-glacial-100 transition-colors">
+                ${p.title}
+              </h3>
+              <p class="mt-2 text-sm text-glacial-muted leading-relaxed">
+                ${p.tagline}
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-glacial-200/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${p.stack.slice(0, 3).map((tech) => `<span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-glacial-200/[0.07] border border-glacial-200/14 text-glacial-100">${tech}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-2.5 ml-auto">
+                  <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" data-github-link class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-glacial-200/20 bg-void-950/80 text-glacial-100 hover:border-glacial-200/45 hover:bg-glacial-200/12 transition-all">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    <span>View on GitHub</span>
+                  </a>
+                  <span class="text-xs font-semibold text-glacial-200 group-hover:text-glacial-50 transition-colors">Case Study →</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-github-link]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+        });
+
+        grid.querySelectorAll('[data-project-id]').forEach((tile) => {
+          const open = () => openCaseModal(tile.getAttribute('data-project-id'));
+          tile.addEventListener('click', open);
+          tile.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+      }
+
+      // ---------- Case-Study Modal ----------
+      function openCaseModal(projectId) {
+        const project = PROJECTS.find((p) => p.id === projectId);
+        if (!project) return;
+        currentModalProject = project;
+
+        document.getElementById('modal-visual').innerHTML = renderProjectVisual(project.id);
+        document.getElementById('modal-category').textContent = project.category;
+        document.getElementById('modal-title').textContent = project.title;
+        document.getElementById('modal-summary').textContent = project.summary;
+        document.getElementById('modal-safeguard').textContent = project.safeguard;
+
+        document.getElementById('modal-flow').innerHTML = project.flow.map((step, idx) => `
+          <span class="inline-flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-void-800 border border-glacial-200/12 text-glacial-50">${step}</span>
+            ${idx < project.flow.length - 1 ? '<span class="text-glacial-300 text-xs" aria-hidden="true">→</span>' : ''}
+          </span>
+        `).join('');
+
+        document.getElementById('modal-stack').innerHTML = project.stack.map((tech) => `
+          <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-glacial-200/[0.07] border border-glacial-200/15 text-glacial-100">${tech}</span>
+        `).join('');
+
+        const repoLink = document.getElementById('modal-repo-link');
+        repoLink.href = project.repoUrl;
+
+        const liveLink = document.getElementById('modal-live-link');
+        if (project.liveUrl) {
+          liveLink.href = project.liveUrl;
+          liveLink.classList.remove('hidden');
+        } else {
+          liveLink.classList.add('hidden');
+        }
+
+        const modal = document.getElementById('case-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCaseModal() {
+        const modal = document.getElementById('case-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // ---------- Jump to Contact Hub with Service Pre-Selected ----------
+      function jumpToInquiry(serviceName, projectTitle) {
+        closeCaseModal();
+        switchContactTab('inquiry');
+
+        const serviceSelect = document.getElementById('inq-service');
+        if (serviceSelect && serviceName) {
+          for (let i = 0; i < serviceSelect.options.length; i++) {
+            if (serviceSelect.options[i].value === serviceName) {
+              serviceSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+
+        const msgBox = document.getElementById('inq-message');
+        if (msgBox && projectTitle) {
+          msgBox.value = `Interested in building something similar to "${projectTitle}". Here is our current setup: `;
+        }
+
+        const contactEl = document.getElementById('contact');
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setTimeout(() => {
+          const nameInput = document.getElementById('inq-name');
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }, 450);
+      }
+
+      // ---------- Dual-Tab Contact Hub ----------
+      function switchContactTab(tab) {
+        const isInquiry = tab === 'inquiry';
+        const inqBtn = document.getElementById('tab-inquiry-btn');
+        const emailBtn = document.getElementById('tab-email-btn');
+        const inqPanel = document.getElementById('panel-inquiry');
+        const emailPanel = document.getElementById('panel-email');
+
+        inqBtn.setAttribute('aria-selected', String(isInquiry));
+        emailBtn.setAttribute('aria-selected', String(!isInquiry));
+
+        if (isInquiry) {
+          inqBtn.className = 'contact-tab-btn py-3 px-4 rounded-2xl text-sm font-semibold transition-all bg-void-800 text-glacial-50 border border-glacial-200/15 shadow-sm';
+          emailBtn.className = 'contact-tab-btn py-3 px-4 rounded-2xl text-sm font-medium transition-all text-glacial-muted hover:text-glacial-50 border border-transparent';
+          inqPanel.classList.remove('hidden');
+          emailPanel.classList.add('hidden');
+        } else {
+          emailBtn.className = 'contact-tab-btn py-3 px-4 rounded-2xl text-sm font-semibold transition-all bg-void-800 text-glacial-50 border border-glacial-200/15 shadow-sm';
+          inqBtn.className = 'contact-tab-btn py-3 px-4 rounded-2xl text-sm font-medium transition-all text-glacial-muted hover:text-glacial-50 border border-transparent';
+          emailPanel.classList.remove('hidden');
+          inqPanel.classList.add('hidden');
+        }
+      }
+
+      function updateMailtoHref() {
+        const note = (document.getElementById('mailto-note')?.value || '').trim();
+        const subject = encodeURIComponent(`${activeTopic} — FORETHINQ Inquiry`);
+        const body = encodeURIComponent(
+          note
+            ? `Hi FORETHINQ team,\n\nI'd like to discuss ${activeTopic}.\n\n${note}\n\nBest,`
+            : `Hi FORETHINQ team,\n\nI'd like to discuss ${activeTopic} and explore a fixed-price scope or paid test.\n\nBest,`
+        );
+        const btn = document.getElementById('composed-mailto-btn');
+        if (btn) btn.href = `mailto:forethinq@gmail.com?subject=${subject}&body=${body}`;
+      }
+
+      function copyEmail() {
+        const email = 'forethinq@gmail.com';
+        const label = document.getElementById('copy-email-label');
+
+        const onSuccess = () => {
+          if (label) label.textContent = 'Copied!';
+          showToast('forethinq@gmail.com copied to clipboard');
+          setTimeout(() => {
+            if (label) label.textContent = 'Copy Email';
+          }, 2200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(onSuccess).catch(() => fallbackCopy(email, onSuccess));
+        } else {
+          fallbackCopy(email, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (err) {
+          showToast('Email: forethinq@gmail.com');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ---------- Inquiry Form Submission (Apps Script Webhook) ----------
+      function setupInquiryForm() {
+        const form = document.getElementById('inquiry-form');
+        const feedback = document.getElementById('inquiry-feedback');
+        const submitBtn = document.getElementById('inquiry-submit-btn');
+        const submitLabel = document.getElementById('inquiry-submit-label');
+        if (!form) return;
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('inq-name').value.trim();
+          const email = document.getElementById('inq-email').value.trim();
+          const service = document.getElementById('inq-service').value;
+          const scope = document.getElementById('inq-scope').value;
+          const message = document.getElementById('inq-message').value.trim();
+
+          if (!name || !email || !email.includes('@') || !message) {
+            feedback.className = 'rounded-xl px-4 py-3 text-sm bg-rose-500/15 border border-rose-400/35 text-rose-200';
+            feedback.textContent = 'Please complete your name, a valid work email, and a brief description of your workflow.';
+            feedback.classList.remove('hidden');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Sending...';
+          feedback.classList.add('hidden');
+
+          const payload = {
+            name,
+            email,
+            service,
+            scope,
+            message,
+            source: 'FORETHINQ Portfolio',
+            submittedAt: new Date().toISOString()
+          };
+
+          if (APPS_SCRIPT_WEBHOOK_URL && !APPS_SCRIPT_WEBHOOK_URL.startsWith('REPLACE_WITH_')) {
+            try {
+              await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              feedback.className = 'rounded-xl px-4 py-3 text-sm bg-sky-500/15 border border-sky-400/35 text-glacial-100';
+              feedback.textContent = `Thanks, ${name} — your inquiry for ${service} has been received. We’ll reply to ${email} within 24 hours.`;
+              feedback.classList.remove('hidden');
+              form.reset();
+            } catch (err) {
+              feedback.className = 'rounded-xl px-4 py-3 text-sm bg-rose-500/15 border border-rose-400/35 text-rose-200';
+              feedback.textContent = 'We couldn’t reach the submission endpoint right now. Please use the Send Email tab to reach forethinq@gmail.com directly.';
+              feedback.classList.remove('hidden');
+            }
+          } else {
+            await new Promise((r) => setTimeout(r, 520));
+            feedback.className = 'rounded-xl px-4 py-3 text-sm bg-sky-500/15 border border-sky-400/35 text-glacial-100';
+            feedback.textContent = `Preview confirmed for ${name} (${service} · ${scope}). Once your Apps Script webhook URL is pasted into index.html, inquiries will submit live.`;
+            feedback.classList.remove('hidden');
+            form.reset();
+          }
+
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send Project Inquiry';
+        });
+      }
+
+      // ---------- Single-Active Scroll-Spy ----------
+      function setupScrollSpy() {
+        const sections = ['services', 'work', 'why-us', 'contact']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+        const navLinks = Array.from(document.querySelectorAll('[data-spy-link]'));
+
+        function setActive(activeId) {
+          navLinks.forEach((link) => {
+            const match = link.getAttribute('data-spy-link') === activeId;
+            link.classList.toggle('is-active', match);
+          });
+        }
+
+        function onScroll() {
+          const scrollPos = window.scrollY + 140;
+          if (window.scrollY < 260) {
+            setActive('');
+            return;
+          }
+          let current = '';
+          for (const sec of sections) {
+            if (sec.offsetTop <= scrollPos) {
+              current = sec.id;
+            }
+          }
+          setActive(current);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // ---------- Mobile Drawer ----------
+      function setupMobileDrawer() {
+        const drawer = document.getElementById('mobile-drawer');
+        const openBtn = document.getElementById('mobile-menu-open');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+        function openDrawer() {
+          drawer.classList.remove('hidden');
+          requestAnimationFrame(() => drawer.classList.add('drawer-open'));
+          openBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+          drawer.classList.remove('drawer-open');
+          openBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          setTimeout(() => {
+            if (!drawer.classList.contains('drawer-open')) {
+              drawer.classList.add('hidden');
+            }
+          }, 260);
+        }
+
+        openBtn.addEventListener('click', openDrawer);
+        closeBtn.addEventListener('click', closeDrawer);
+        backdrop.addEventListener('click', closeDrawer);
+        drawer.querySelectorAll('[data-mobile-link]').forEach((link) => {
+          link.addEventListener('click', closeDrawer);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!drawer.classList.contains('hidden')) closeDrawer();
+            if (!document.getElementById('case-modal').classList.contains('hidden')) closeCaseModal();
+          }
+        });
+      }
+
+      // ---------- Scroll Reveal Observer ----------
+      function setupReveals() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        els.forEach((el) => observer.observe(el));
+      }
+
+      // ---------- Exact VisionQuest-Choreographed Volumetric Plasma & Ember Engine ----------
+      let introTimer = null;
+      let particleRaf = null;
+
+      function runIntroParticles() {
+        const canvas = document.getElementById('vq-particles');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.scale(dpr, dpr);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const span = Math.min(w * 0.72, 560);
+
+        // Swirling ember & glacial plasma wisps
+        const wisps = Array.from({ length: 84 }, (_, i) => {
+          const isEmber = i % 2 === 0;
+          const slotX = cx + ((i % 9) - 4) * (span / 8.5);
+          return {
+            baseX: slotX,
+            x: cx + (Math.random() - 0.5) * 90,
+            y: cy + (Math.random() - 0.5) * 90,
+            angle: Math.random() * Math.PI * 2,
+            radius: 18 + Math.random() * 68,
+            speed: (Math.random() > 0.5 ? 1 : -1) * (0.025 + Math.random() * 0.04),
+            size: 1.0 + Math.random() * 2.4,
+            isEmber,
+            delay: isEmber ? Math.random() * 1400 : 800 + Math.random() * 1600
+          };
+        });
+
+        const start = performance.now();
+        if (particleRaf) cancelAnimationFrame(particleRaf);
+
+        function tick(now) {
+          const t = now - start;
+          ctx.clearRect(0, 0, w, h);
+
+          // Beat 1 (0–1600ms): Glowing crimson-ember vortex ring around centered Q
+          if (t < 1900) {
+            const p = Math.min(1, t / 1100);
+            const fade = t > 1150 ? Math.max(0, 1 - (t - 1150) / 750) : p;
+            const ringR = 26 + p * 34;
+            const rGrad = ctx.createRadialGradient(cx, cy, ringR * 0.35, cx, cy, ringR * 1.9);
+            rGrad.addColorStop(0, `rgba(255, 118, 88, ${0.34 * fade})`);
+            rGrad.addColorStop(0.45, `rgba(210, 48, 62, ${0.22 * fade})`);
+            rGrad.addColorStop(0.75, `rgba(74, 138, 255, ${0.14 * fade})`);
+            rGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = rGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, ringR * 1.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Beat 2 & 3 (1200–4000ms): Horizontal crimson & sapphire volumetric flare ribbons behind FORETHINQ
+          if (t > 1100 && t < 4300) {
+            const ribIn = Math.min(1, (t - 1100) / 700);
+            const ribOut = t > 3100 ? Math.max(0, 1 - (t - 3100) / 1150) : 1;
+            const a = ribIn * ribOut;
+
+            // Crimson horizontal plasma ribbon
+            const cGrad = ctx.createLinearGradient(cx - span * 0.65, cy, cx + span * 0.65, cy);
+            cGrad.addColorStop(0, 'rgba(220, 52, 68, 0)');
+            cGrad.addColorStop(0.28, `rgba(235, 68, 76, ${0.26 * a})`);
+            cGrad.addColorStop(0.55, `rgba(255, 118, 92, ${0.18 * a})`);
+            cGrad.addColorStop(1, 'rgba(220, 52, 68, 0)');
+            ctx.fillStyle = cGrad;
+            ctx.fillRect(cx - span * 0.7, cy - 34, span * 1.4, 68);
+
+            // Sapphire glacial plasma ribbon
+            const bGrad = ctx.createLinearGradient(cx - span * 0.65, cy, cx + span * 0.65, cy);
+            bGrad.addColorStop(0, 'rgba(72, 138, 255, 0)');
+            bGrad.addColorStop(0.45, `rgba(88, 152, 255, ${0.24 * a})`);
+            bGrad.addColorStop(0.78, `rgba(138, 188, 255, ${0.28 * a})`);
+            bGrad.addColorStop(1, 'rgba(72, 138, 255, 0)');
+            ctx.fillStyle = bGrad;
+            ctx.fillRect(cx - span * 0.7, cy - 22, span * 1.4, 44);
+          }
+
+          // Swirling embers & sapphire plasma particles converging then dispersing along letters
+          wisps.forEach((p) => {
+            if (t < p.delay) return;
+            const age = t - p.delay;
+            const life = 2600;
+            if (age > life) return;
+            p.angle += p.speed;
+
+            const spread = Math.min(1, Math.max(0, (t - 1100) / 1400));
+            const targetX = cx * (1 - spread) + p.baseX * spread;
+            const orbitX = targetX + Math.cos(p.angle) * (p.radius * (1 - age / life * 0.65));
+            const orbitY = cy + Math.sin(p.angle * 1.3) * (p.radius * 0.42 * (1 - age / life * 0.55));
+
+            const alpha = Math.sin((age / life) * Math.PI) * (p.isEmber ? 0.78 : 0.72);
+            ctx.beginPath();
+            ctx.arc(orbitX, orbitY, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.isEmber
+              ? `rgba(255, 112, 92, ${alpha})`
+              : `rgba(128, 186, 255, ${alpha})`;
+            ctx.fill();
+          });
+
+          if (t < 4900) {
+            particleRaf = requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+          }
+        }
+        particleRaf = requestAnimationFrame(tick);
+      }
+
+      function dismissIntro() {
+        const overlay = document.getElementById('vq-intro');
+        if (!overlay) return;
+        overlay.classList.add('is-done');
+        if (introTimer) clearTimeout(introTimer);
+      }
+
+      function playIntroSequence() {
+        const overlay = document.getElementById('vq-intro');
+        if (!overlay) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          overlay.classList.add('is-done');
+          return;
+        }
+        overlay.classList.remove('is-done');
+        overlay.querySelectorAll('.vq-q-group, .vq-q-path, .vq-letter, .vq-travel-spark').forEach((el) => {
+          el.style.animation = 'none';
+          void el.getBoundingClientRect();
+          el.style.animation = '';
+        });
+        runIntroParticles();
+        if (introTimer) clearTimeout(introTimer);
+        introTimer = setTimeout(dismissIntro, 4950);
+      }
+
+      // ---------- Init ----------
+      function init() {
+        renderServices();
+        renderFilters();
+        renderProjects();
+        setupInquiryForm();
+        setupScrollSpy();
+        setupMobileDrawer();
+        setupReveals();
+
+        document.getElementById('case-modal-close').addEventListener('click', closeCaseModal);
+        document.getElementById('case-modal-backdrop').addEventListener('click', closeCaseModal);
+        document.getElementById('modal-inquire-btn').addEventListener('click', () => {
+          if (currentModalProject) {
+            jumpToInquiry(currentModalProject.serviceMatch, currentModalProject.title);
+          }
+        });
+
+        document.getElementById('tab-inquiry-btn').addEventListener('click', () => switchContactTab('inquiry'));
+        document.getElementById('tab-email-btn').addEventListener('click', () => switchContactTab('email'));
+        document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+
+        document.querySelectorAll('#email-topic-chips .topic-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            activeTopic = chip.getAttribute('data-topic');
+            document.querySelectorAll('#email-topic-chips .topic-chip').forEach((c) => {
+              const selected = c === chip;
+              c.className = selected
+                ? 'topic-chip px-3.5 py-2 rounded-full text-xs font-medium border border-glacial-200/35 bg-glacial-200/15 text-glacial-50 transition-colors'
+                : 'topic-chip px-3.5 py-2 rounded-full text-xs font-medium border border-glacial-200/10 bg-glacial-200/[0.03] text-glacial-muted hover:text-glacial-50 transition-colors';
+            });
+            updateMailtoHref();
+          });
+        });
+
+        document.getElementById('mailto-note').addEventListener('input', updateMailtoHref);
+        updateMailtoHref();
+
+        // VisionQuest title animation controls
+        document.getElementById('vq-skip-btn').addEventListener('click', dismissIntro);
+        document.getElementById('replay-vq-btn').addEventListener('click', playIntroSequence);
+        playIntroSequence();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

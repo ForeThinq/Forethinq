@@ -1,0 +1,23 @@
+<svg viewBox="0 0 340 48" width="1020" height="144" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="wmGlow" x="-15%" y="-40%" width="130%" height="180%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g transform="translate(10,6)" filter="url(#wmGlow)" stroke="#EEF5FF" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M4 30V6H19M4 18H17"/>
+    <circle cx="43" cy="18" r="12"/>
+    <path d="M72 30V6H82C86.5 6 89.5 8.5 89.5 12.2C89.5 16 86.5 18.6 82 18.6H72M79.5 18.6L91 33"/>
+    <path d="M108 6H123M108 18H122M108 30H123"/>
+    <path d="M140 6H160M150 6V30"/>
+    <path d="M177 6V30M196 6V30M177 18H196"/>
+    <path d="M214 6V30"/>
+    <path d="M233 30V6L253 30V6"/>
+    <path d="M294.5 24 A 12 12 0 1 0 288.2 29.2"/>
+    <path d="M287 20.5L302 33.5"/>
+  </g>
+</svg>
