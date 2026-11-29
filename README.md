@@ -3,6 +3,7 @@
 <p align="center"><strong>n8n / Make automations + AI integrations for businesses that run on leads.</strong></p>
 <p align="center">I build systems that catch every lead, qualify it, and follow up automatically —<br/>so nothing slips through while you're busy doing the actual work.</p>
 <p align="center">🟢 <strong>Available for new projects</strong> — fixed price, small paid test welcome, working worldwide.</p>
+<p align="center">🌐 <strong>Website:</strong> <a href="https://forethinq.github.io/Forethinq/">forethinq.github.io/Forethinq</a></p>
 
 <p align="center"><strong>⚙️ Automation</strong>&nbsp;&nbsp;<img src="./assets/badges/n8n.svg" alt="n8n"/> <img src="./assets/badges/make.svg" alt="Make"/></p>
 <p align="center"><strong>🤖 AI</strong>&nbsp;&nbsp;<img src="./assets/badges/gemini.svg" alt="Google Gemini"/> </p>
