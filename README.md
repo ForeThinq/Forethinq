@@ -17,6 +17,9 @@
   <a href="mailto:forethinq@gmail.com">
     <img src="https://img.shields.io/badge/Email-forethinq%40gmail.com-609AEF?style=for-the-badge&labelColor=070B14" alt="Email FORETHINQ" />
   </a>
+  <a href="https://forethinq.github.io/Forethinq/">
+    <img src="https://img.shields.io/badge/Website-forethinq.github.io-8AB8F4?style=for-the-badge&labelColor=070B14" alt="FORETHINQ Website" />
+  </a>
 </p>
 
 ---
