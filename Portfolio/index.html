@@ -1193,6 +1193,7 @@
           <!-- TAB 1: SUBMIT INQUIRY (Google Apps Script Webhook) -->
           <div id="panel-inquiry" role="tabpanel" aria-labelledby="tab-inquiry-btn" class="p-6 sm:p-10">
             <form id="inquiry-form" class="space-y-5" novalidate>
+              <input id="inq-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="inq-name" class="block text-xs font-medium uppercase tracking-[0.12em] text-glacial-muted mb-2">Your Name</label>
@@ -2449,6 +2450,7 @@
             scope,
             message,
             source: 'FORETHINQ Portfolio',
+            website: document.getElementById('inq-website').value,
             submittedAt: new Date().toISOString()
           };
 
