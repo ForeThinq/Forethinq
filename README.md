@@ -9,16 +9,16 @@
 
 <p align="center">
   <a href="mailto:forethinq@gmail.com">
-    <img src="https://img.shields.io/badge/Status-Available%20Worldwide-8AB8F4?style=for-the-badge&labelColor=070B14" alt="Available Worldwide" />
+    <img src="assets/badges/status-available.svg" alt="Available Worldwide" />
   </a>
   <a href="mailto:forethinq@gmail.com">
-    <img src="https://img.shields.io/badge/Pricing-Fixed%20Price%20%C2%B7%20Paid%20Test%20Welcome-DCEBFF?style=for-the-badge&labelColor=070B14" alt="Fixed Price · Paid Test Welcome" />
+    <img src="assets/badges/pricing.svg" alt="Fixed Price · Paid Test Welcome" />
   </a>
   <a href="mailto:forethinq@gmail.com">
-    <img src="https://img.shields.io/badge/Email-forethinq%40gmail.com-609AEF?style=for-the-badge&labelColor=070B14" alt="Email FORETHINQ" />
+    <img src="assets/badges/email-contact.svg" alt="Email FORETHINQ" />
   </a>
   <a href="https://forethinq.github.io/Forethinq/">
-    <img src="https://img.shields.io/badge/Website-forethinq.github.io-8AB8F4?style=for-the-badge&labelColor=070B14" alt="FORETHINQ Website" />
+    <img src="assets/badges/website.svg" alt="FORETHINQ Website" />
   </a>
 </p>
 
@@ -27,14 +27,14 @@
 ## Core Stack
 
 <p align="left">
-  <img src="https://img.shields.io/badge/n8n-0C121F?style=flat-square&logo=n8n&logoColor=8AB8F4" alt="n8n" />
-  <img src="https://img.shields.io/badge/Make-0C121F?style=flat-square&logo=make&logoColor=DCEBFF" alt="Make" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-0C121F?style=flat-square&logo=googlegemini&logoColor=8AB8F4" alt="Gemini" />
-  <img src="https://img.shields.io/badge/Python-0C121F?style=flat-square&logo=python&logoColor=DCEBFF" alt="Python" />
-  <img src="https://img.shields.io/badge/JavaScript%20%2F%20Node.js-0C121F?style=flat-square&logo=nodedotjs&logoColor=8AB8F4" alt="Node.js" />
-  <img src="https://img.shields.io/badge/WhatsApp%20Cloud%20API-0C121F?style=flat-square&logo=whatsapp&logoColor=DCEBFF" alt="WhatsApp Cloud API" />
-  <img src="https://img.shields.io/badge/Vapi%20Voice-0C121F?style=flat-square&logoColor=8AB8F4" alt="Vapi" />
-  <img src="https://img.shields.io/badge/Google%20Sheets%20%2F%20CRM-0C121F?style=flat-square&logo=googlesheets&logoColor=DCEBFF" alt="Sheets & CRM" />
+  <img src="assets/badges/stack-n8n.svg" alt="n8n" />
+  <img src="assets/badges/stack-make.svg" alt="Make" />
+  <img src="assets/badges/stack-gemini.svg" alt="Gemini" />
+  <img src="assets/badges/stack-python.svg" alt="Python" />
+  <img src="assets/badges/stack-node.svg" alt="Node.js" />
+  <img src="assets/badges/stack-whatsapp.svg" alt="WhatsApp Cloud API" />
+  <img src="assets/badges/stack-vapi.svg" alt="Vapi" />
+  <img src="assets/badges/stack-sheets.svg" alt="Sheets & CRM" />
 </p>
 
 ---

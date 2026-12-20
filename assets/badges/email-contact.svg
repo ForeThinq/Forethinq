@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="28" role="img" aria-label="EMAIL: forethinq@gmail.com">
+  <title>EMAIL: forethinq@gmail.com</title>
+  <rect width="51" height="28" fill="#070B14"/>
+  <rect x="51" width="149" height="28" fill="#609AEF"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="bold">
+    <text x="25.5" y="18.0">EMAIL</text>
+    <text x="125.5" y="18.0" fill="#070B14">forethinq@gmail.com</text>
+  </g>
+</svg>
