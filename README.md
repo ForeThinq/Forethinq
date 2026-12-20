@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/forethinq-github-banner.svg" alt="FORETHINQ — AI Automation &amp; Workflow Systems Studio" width="100%" />
+  <img src="assets/brand/forethinq-github-banner.svg" alt="FORETHINQ — AI Automation &amp; Workflow Systems Studio" width="100%" />
 </p>
 
 <p align="center">
