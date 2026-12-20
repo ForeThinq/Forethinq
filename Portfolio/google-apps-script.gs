@@ -57,7 +57,7 @@ function doPost(e) {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       replyTo: email,
-      subject: 'New inquiry: ' + name + ' — ' + String(data.service || 'website'),
+      subject: '[FORETHINQ Inquiry] ' + String(data.service || 'website') + ' — ' + name,
       body: [
         'Name: ' + name,
         'Email: ' + email,
